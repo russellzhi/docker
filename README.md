@@ -13,6 +13,7 @@ docker compose up -d --build
 docker compose ps
 python3 scripts/smoke.py
 python3 scripts/check-extensions.py
+python3 scripts/check-redis.py
 python3 scripts/check-logs.py
 ```
 
@@ -62,7 +63,34 @@ PHP 5.6 额外提供旧框架使用的 mysql、mcrypt。PHP 7.4/8.6 保留内置
 
 三个 PHP 容器通过只读挂载共用 php/browscap.ini，供 get_browser() 根据 User-Agent 查询浏览器特征。
 
-PECL 扩展固定版本：PHP 5.6 使用 Redis 4.3.0、APCu 4.0.11；PHP 7.4 使用 Redis 6.3.0、APCu 5.1.28；PHP 5.6/7.4 使用 Imagick 3.8.1；PHP 8.6 的 Redis、APCu 和 Imagick 使用固定在 php/php86/Dockerfile 中的上游提交。Redis 扩展只是客户端，本环境没有启动 Redis 或 PostgreSQL 服务。未安装与具体业务/运行方式相关的 Swoole、MongoDB、Oracle、SQL Server、Xdebug 等扩展；扩展齐全也不能突破框架本身的 PHP 版本要求。
+PECL 扩展固定版本：PHP 5.6 使用 Redis 4.3.0、APCu 4.0.11；PHP 7.4 使用 Redis 6.3.0、APCu 5.1.28；PHP 5.6/7.4 使用 Imagick 3.8.1；PHP 8.6 的 Redis、APCu 和 Imagick 使用固定在 php/php86/Dockerfile 中的上游提交。本环境提供 Redis 服务，不包含 PostgreSQL 服务。未安装与具体业务/运行方式相关的 Swoole、MongoDB、Oracle、SQL Server、Xdebug 等扩展；扩展齐全也不能突破框架本身的 PHP 版本要求。
+
+## Redis
+
+Compose 默认启动 Redis 8.10.2，镜像同时固定版本和摘要，三个 PHP 版本共用 `redis:6379`，不映射宿主机端口。可在 `.env` 设置 `REDIS_PASSWORD`，默认本地开发密码为 `redis_local_password`。密码由启动脚本写入临时认证配置，不放在 Redis 进程启动参数中。修改密码后需重新创建 Redis 容器，并同步修改应用连接配置。
+
+仅增加或更新 Redis，无需重建 PHP 镜像：
+
+```sh
+docker compose up -d --wait redis
+python3 scripts/check-redis.py
+docker compose logs --tail=50 redis
+```
+
+检查脚本通过三个 PHP 容器分别验证未认证访问被拒绝、密码认证、读写及过期，测试键使用随机前缀并自动清理。也可指定运行时，例如 `python3 scripts/check-redis.py php56 php74`。
+
+应用在自己的配置中设置主机、端口和密码；PHP 5.6 可使用单参数密码认证：
+
+```php
+$redis = new Redis();
+$redis->connect('redis', 6379, 3);
+$redis->setOption(Redis::OPT_READ_TIMEOUT, 3);
+$redis->auth($password); // 从应用自身配置读取，与 REDIS_PASSWORD 一致
+```
+
+未全局修改 PHP Session 存储，也未将 Redis 设为 PHP 的强制启动依赖。应用应处理连接失败和重试。不同项目使用自己的键前缀；数据库编号只能区分命名空间，不能隔离内存、权限或 FLUSHALL。
+
+配置保存在 `redis/redis.conf`，数据保存在 Git 忽略的 `redis/data/`。默认开启 AOF、每秒同步，异常故障仍可能丢失约一秒的数据；持久化不代替备份。默认数据内存上限 256MB，采用 `noeviction`，达到限制后相关写入报错，不自动淘汰队列或 Session 数据。实际进程内存还包含持久化缓冲等开销。纯缓存项目可自行调整上限和淘汰策略。Redis 日志使用 Docker 标准输出，沿用 10MB/3 文件轮转。
 
 ## 添加站点
 

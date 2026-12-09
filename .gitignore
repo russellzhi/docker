@@ -1,5 +1,6 @@
 .env
 mysql/data/
+redis/data/
 logs/
 
 /html/*
