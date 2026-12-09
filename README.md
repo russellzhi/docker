@@ -141,6 +141,6 @@ Nginx 只读挂载 html/，三个 PHP 容器共用可读写挂载。PHP-FPM 使�
 
 每张表只有 id（无符号整数自增主键）、name（VARCHAR(100)）两个字段；首次初始化各插入两条记录，例如 demo1-A、demo1-B。页面实际查询 MySQL，并显示运行时 PHP 版本。
 
-可复制 `.env.example` 为 `.env` 后调整密码；未配置时使用 Compose 中的本地演示默认密码。三个 demo 通过 DEMO_DB_* 环境变量使用普通用户 demo。新增站点在自己的应用配置中连接 mysql:3306，使用自己的数据库和账号。MySQL 不发布宿主机端口。站点端口仅绑定本机回环地址。
+可复制 `.env.example` 为 `.env` 后调整密码；未配置时使用 Compose 中的本地演示默认密码。三个 demo 通过 DEMO_DB_* 环境变量使用普通用户 demo。新增站点在自己的应用配置中连接 mysql:3306，使用自己的数据库和账号。MySQL 仅发布到本机的 127.0.0.1:3306，供 Navicat 等宿主机客户端连接。站点端口仅绑定本机回环地址。
 
 MySQL 数据保存在 mysql/data。初始化 SQL 只在空数据目录首次启动时执行，现有数据库不会自动重置或补数据；修改环境变量不会修改现有用户密码。不要删除数据目录来更新已有数据库。为兼容 PHP 5.6 mysqlnd，MySQL 8.0 使用 mysql_native_password。健康检查确认三张表可查询后才启动 PHP，PHP-FPM 端口就绪后才启动 Nginx。Nginx 使用 Docker DNS 动态解析 PHP 服务地址（缓存 5 秒），支持 PHP 容器重建后地址变化。

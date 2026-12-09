@@ -136,6 +136,8 @@ services:
   mysql:
     container_name: mysql
     image: mysql:8.0.46
+    ports:
+      - "127.0.0.1:3306:3306"
     entrypoint: ["sh", "/usr/local/bin/project-mysql-entrypoint.sh"]
     command: ["mysqld"]
     environment:
