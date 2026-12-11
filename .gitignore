@@ -2,6 +2,7 @@
 mysql/data/
 redis/data/
 logs/
+/app/
 
 /html/*
 !/html/demo1.com/
