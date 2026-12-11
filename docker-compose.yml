@@ -1,20 +1,17 @@
 services:
   nginx:
     container_name: nginx
-    image: nginx:1.30.4
+    image: nginx:1.31.11
     ports:
       - "127.0.0.1:80:80"
       - "127.0.0.1:8001:8001"
       - "127.0.0.1:8002:8002"
-      - "127.0.0.1:8003:8003"
     volumes:
       - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
       - ./nginx/conf.d:/etc/nginx/conf.d:ro
       - ./html:/var/www/html:ro
       - ./logs/nginx:/var/log/nginx
     depends_on:
-      php56:
-        condition: service_healthy
       php74:
         condition: service_healthy
       php86:
@@ -25,36 +22,6 @@ services:
       options:
         max-size: "10m"
         max-file: "3"
-  php56:
-    container_name: php56
-    build:
-      context: ./php
-      dockerfile: php56/Dockerfile
-    # Allow PHP-FPM to collect slow-request stack traces in this local environment.
-    cap_add: [SYS_PTRACE]
-    healthcheck:
-      test: ["CMD", "php", "-r", "exit(@fsockopen('127.0.0.1', 9000) ? 0 : 1);"]
-      interval: 5s
-      timeout: 3s
-      retries: 12
-      start_period: 5s
-    working_dir: /var/www/html
-    environment:
-      DEMO_DB_HOST: mysql
-      DEMO_DB_NAME: demo
-      DEMO_DB_USER: demo
-      DEMO_DB_PASSWORD: ${MYSQL_PASSWORD:-demo_local_password}
-    volumes:
-      - ./html:/var/www/html
-      - ./php/common.ini:/usr/local/etc/php/conf.d/zz-app.ini:ro
-      - ./php/browscap.ini:/usr/local/etc/php/browscap.ini:ro
-      - ./php/fpm-logging.conf:/usr/local/etc/php-fpm.d/zzz-logging.conf:ro
-      - ./logs/php56:/var/log/php
-    depends_on:
-      mysql:
-        condition: service_healthy
-    restart: unless-stopped
-    logging: *logging
   php74:
     container_name: php74
     build:
@@ -74,6 +41,9 @@ services:
       DEMO_DB_NAME: demo
       DEMO_DB_USER: demo
       DEMO_DB_PASSWORD: ${MYSQL_PASSWORD:-demo_local_password}
+      DEMO_REDIS_HOST: redis
+      DEMO_REDIS_PORT: 6379
+      DEMO_REDIS_PASSWORD: ${REDIS_PASSWORD:-redis_local_password}
     volumes:
       - ./html:/var/www/html
       - ./php/common.ini:/usr/local/etc/php/conf.d/zz-app.ini:ro
@@ -104,6 +74,9 @@ services:
       DEMO_DB_NAME: demo
       DEMO_DB_USER: demo
       DEMO_DB_PASSWORD: ${MYSQL_PASSWORD:-demo_local_password}
+      DEMO_REDIS_HOST: redis
+      DEMO_REDIS_PORT: 6379
+      DEMO_REDIS_PASSWORD: ${REDIS_PASSWORD:-redis_local_password}
     volumes:
       - ./html:/var/www/html
       - ./php/common.ini:/usr/local/etc/php/conf.d/zz-app.ini:ro
@@ -117,7 +90,7 @@ services:
     logging: *logging
   redis:
     container_name: redis
-    image: redis:8.10.2@sha256:2c2dff791878316e3b083188be0d578423b24813cdda5de0e80ea4f7b3e6bfd6
+    image: redis:8.12.2
     environment:
       REDIS_PASSWORD: ${REDIS_PASSWORD:-redis_local_password}
     entrypoint: ["sh", "/usr/local/bin/project-redis-entrypoint.sh"]
@@ -135,7 +108,7 @@ services:
     logging: *logging
   mysql:
     container_name: mysql
-    image: mysql:8.0.46
+    image: mysql:9.7.4.1
     ports:
       - "127.0.0.1:3306:3306"
     entrypoint: ["sh", "/usr/local/bin/project-mysql-entrypoint.sh"]
@@ -152,7 +125,7 @@ services:
       - ./mysql/my.cnf:/etc/mysql/conf.d/my.cnf:ro
       - ./mysql/init:/docker-entrypoint-initdb.d:ro
     healthcheck:
-      test: ["CMD-SHELL", "MYSQL_PWD=$$MYSQL_PASSWORD mysql -h 127.0.0.1 -u demo -D demo -e 'SELECT 1 FROM demo1 LIMIT 1; SELECT 1 FROM demo2 LIMIT 1; SELECT 1 FROM demo3 LIMIT 1;' >/dev/null 2>&1"]
+      test: ["CMD-SHELL", "MYSQL_PWD=$$MYSQL_PASSWORD mysql -h 127.0.0.1 -u demo -D demo -e 'SELECT 1 FROM demo1 LIMIT 1; SELECT 1 FROM demo2 LIMIT 1;' >/dev/null 2>&1"]
       interval: 5s
       timeout: 5s
       retries: 30

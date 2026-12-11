@@ -8,7 +8,7 @@ password = subprocess.run(
     check=True, capture_output=True, text=True,
 ).stdout.removesuffix("\n")
 
-for service in (sys.argv[1:] or ["php56", "php74", "php86"]):
+for service in (sys.argv[1:] or ["php74", "php86"]):
     key = "environment-check:" + uuid.uuid4().hex
     php = r'''
 $redis = new Redis();

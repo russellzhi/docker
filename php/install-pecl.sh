@@ -1,11 +1,6 @@
 #!/bin/sh
 set -eu
-major="$(php -r 'echo PHP_MAJOR_VERSION;')"
-if [ "$major" = 5 ]; then
-    packages='redis-4.3.0 apcu-4.0.11 imagick-3.8.1'
-else
-    packages='redis-6.3.0 apcu-5.1.28 imagick-3.8.1'
-fi
+packages='redis-6.3.0 apcu-5.1.28 imagick-3.8.1'
 for package in $packages; do
     source="https://pecl.php.net/get/$package.tgz"
     case "$package" in
