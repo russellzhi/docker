@@ -3,12 +3,12 @@ services:
     container_name: nginx
     image: nginx:1.31.11
     ports:
-      - "127.0.0.1:3000:3000"
-      - "127.0.0.1:13000:13000"
-      - "127.0.0.1:8001:8001"
-      - "127.0.0.1:8002:8002"
-      - "127.0.0.1:18001:18001"
-      - "127.0.0.1:18002:18002"
+      - "0.0.0.0:3000:3000"
+      - "0.0.0.0:13000:13000"
+      - "0.0.0.0:8001:8001"
+      - "0.0.0.0:8002:8002"
+      - "0.0.0.0:18001:18001"
+      - "0.0.0.0:18002:18002"
     volumes:
       - ./nginx/certs:/certs
       - ./nginx/ensure-cert.sh:/docker-entrypoint.d/40-ensure-cert.sh:ro
@@ -123,7 +123,7 @@ services:
     container_name: mysql
     image: mysql:9.7.4.1
     ports:
-      - "127.0.0.1:3306:3306"
+      - "0.0.0.0:3306:3306"
     entrypoint: ["sh", "/usr/local/bin/project-mysql-entrypoint.sh"]
     command: ["mysqld"]
     environment:
@@ -176,7 +176,7 @@ services:
     container_name: gogs
     image: gogs/gogs:0.14.4
     ports:
-      - "127.0.0.1:2222:22"
+      - "0.0.0.0:2222:22"
     volumes:
       - ./gogs/data:/data
     healthcheck:
