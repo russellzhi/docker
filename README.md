@@ -6,7 +6,7 @@
 
 | 服务 | 固定版本 | 宿主机访问方式 | 容器内连接地址 |
 | --- | --- | --- | --- |
-| Nginx | 1.31.11 | `127.0.0.1:80`、`:8001`、`:8002`、`:18001`、`:18002`、`:3000`、`:13000` | `nginx:80` |
+| Nginx | 1.31.11 | `127.0.0.1:8001`、`:8002`、`:18001`、`:18002`、`:3000`、`:13000` | `nginx:8001`、`nginx:8002` 等 |
 | PHP 7.4 | 7.4.33 | 通过 demo1 访问 | `php74:9000`，FastCGI |
 | PHP 8.6 | 8.6.0 | 通过 demo2 访问 | `php86:9000`，FastCGI |
 | MySQL | 镜像 `9.7.4.1`，9.7 LTS | `127.0.0.1:3306` | `mysql:3306` |
@@ -15,12 +15,12 @@
 
 | 演示站点 | 浏览器地址 | PHP | 代码目录 | 数据表 |
 | --- | --- | --- | --- | --- |
-| demo1 | <http://localhost:8001> | 7.4.33 | `www/demo1.com/` | `demo.demo1` |
-| demo2 | <http://localhost:8002> | 8.6.0 | `www/demo2.com/` | `demo.demo2` |
+| demo1 | <http://localhost:8001> | 7.4.33 | `www/demo1/` | `demo.demo1` |
+| demo2 | <http://localhost:8002> | 8.6.0 | `www/demo2/` | `demo.demo2` |
 
 演示页实际查询 MySQL，并显示 PHP、Nginx、MySQL、Redis 的运行版本。MySQL 的 `SELECT VERSION()` 可能显示 `9.7.4`，与镜像标签 `9.7.4.1` 的表示方式不同。
 
-端口仅绑定本机回环地址。80 端口用于域名虚拟主机；8001、8002 用于直接访问演示站点。默认的 80 端口虚拟主机返回 404，直接打开 `http://localhost/` 不会进入 demo。
+端口仅绑定本机回环地址。默认不监听或映射 80 端口，请使用上表中的地址。需要通过域名访问 80 端口时，按第 8 节启用。
 
 ## 2. 环境要求与首次启动
 
@@ -223,8 +223,8 @@ git diff --check
 │   └── data/                   # 仓库、数据库和密钥，Git 忽略
 ├── .env.example                # 演示密码配置模板
 ├── www/
-│   ├── demo1.com/               # PHP 7.4 演示站点
-│   └── demo2.com/               # PHP 8.6 演示站点
+│   ├── demo1/               # PHP 7.4 演示站点
+│   └── demo2/               # PHP 8.6 演示站点
 ├── nginx/                      # 主配置与虚拟主机
 ├── php/
 │   ├── php74/                  # PHP 7.4 Dockerfile
@@ -321,14 +321,15 @@ python3 scripts/check-redis.py
 1. 将代码放入 `www/example.test/`。Nginx 和两个 PHP 容器内的对应路径统一为 `/var/www/html/example.test/`。
 2. 在 `nginx/conf.d/` 新建 `example.test.conf`，监听容器 80 端口，使用 `server_name example.test`，将 `fastcgi_pass` 设为 `php74` 或 `php86`。
 3. 在浏览器所在系统的 hosts 文件中增加 `127.0.0.1 example.test`。使用 Windows 浏览器时修改 Windows 的 hosts 文件。
-4. 检查并重载 Nginx：
+4. 如需使用 `http://example.test/`，在 `compose.yaml` 的 `services.nginx.ports` 列表中添加 `- "127.0.0.1:80:80"`。多个域名可共用这条映射。
+5. 检查配置并应用端口变更，无需重建 PHP 镜像。
 
 ```sh
 docker compose exec nginx nginx -t
-docker compose exec nginx nginx -s reload
+docker compose up -d --no-deps nginx
 ```
 
-然后访问 `http://example.test/`。无需修改 Compose 或重新构建 PHP 镜像，也可以先通过 Host 请求头测试：
+以后只修改虚拟主机配置时，运行 `docker compose exec nginx nginx -t && docker compose exec nginx nginx -s reload`。也可用 Host 请求头测试域名。
 
 ```sh
 curl -H 'Host: example.test' http://127.0.0.1/

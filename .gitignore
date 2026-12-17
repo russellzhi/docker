@@ -10,12 +10,12 @@ logs/
 /php/resources/**/debs/lock
 
 /www/*
-!/www/demo1.com/
-!/www/demo2.com/
+!/www/demo1/
+!/www/demo2/
 
 /nginx/conf.d/*
-!/nginx/conf.d/demo1.com.conf
-!/nginx/conf.d/demo2.com.conf
+!/nginx/conf.d/demo1.conf
+!/nginx/conf.d/demo2.conf
 !/nginx/conf.d/gogs.conf
 
 /backups/
