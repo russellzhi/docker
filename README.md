@@ -491,13 +491,15 @@ Gogs 独立于主项目启停。请单独备份 `app/gogs/data/`，其中包含 
 
 先启动主项目，再执行 `bash scripts/https.sh`。需要 OpenSSL 和 curl。脚本首次生成有效期 365 天的本地自签名证书，启动独立的 Nginx HTTPS 服务并验证两个站点。原有 HTTP 地址继续有效。
 
-- PHP 7.4 使用 <https://localhost:8441/>
-- PHP 8.6 使用 <https://localhost:8442/>
+| 演示站点 | PHP | HTTP | HTTPS |
+| --- | --- | --- | --- |
+| demo1 | 7.4 | <http://localhost:8001/> | <https://localhost:18001/> |
+| demo2 | 8.6 | <http://localhost:8002/> | <https://localhost:18002/> |
 
 证书和私钥位于 `nginx/certs/`，不提交 Git。脚本不会修改系统信任库，浏览器可能提示证书不受信任。可用以下命令直接验证。证书到期时将原证书和私钥移到安全位置，移除 HTTPS 容器后重新运行脚本。
 
 ```sh
-curl --cacert nginx/certs/localhost.crt https://localhost:8442/
+curl --cacert nginx/certs/localhost.crt https://localhost:18002/
 docker compose rm -sf https
 ```
 

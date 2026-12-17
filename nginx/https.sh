@@ -4,7 +4,7 @@ set -eu
 for i in 1 2; do
     {
         echo "server {"
-        echo "    listen 844$i ssl;"
+        echo "    listen 1800$i ssl;"
         echo "    ssl_certificate /certs/localhost.crt;"
         echo "    ssl_certificate_key /certs/localhost.key;"
         sed '1d; /^[[:space:]]*listen /d' "/sites/demo$i.conf"

@@ -14,6 +14,6 @@ fi
 openssl x509 -in "$cert" -noout -checkend 0
 test -s "$key"
 docker compose up -d --no-build --pull never --wait https
-for port in 8441 8442; do
+for port in 18001 18002; do
     curl -fsS --retry 5 --retry-all-errors --cacert "$cert" "https://127.0.0.1:$port/" -o /dev/null
 done
