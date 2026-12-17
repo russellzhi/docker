@@ -211,7 +211,7 @@ git diff --check
 
 ```text
 .
-├── docker-compose.yml
+├── compose.yaml
 ├── init.sh                     # 一键初始化
 ├── backups/mysql/              # 本地数据库备份，Git 忽略
 ├── app/gogs/
