@@ -45,7 +45,7 @@
 ```sh
 cd ~/docker
 if [ ! -f .env ]; then install -m 600 .env.example .env; fi
-mkdir -p backups/mysql
+mkdir -p backups/mysql backups/gogs
 ```
 
 按需编辑 `.env`，然后依次执行：
@@ -57,8 +57,8 @@ python3 scripts/offline.py prepare
 # 拉取直接使用官方镜像的服务。
 docker compose pull nginx mysql redis gogs
 
-# 从仓库内的系统包和扩展源码编译两个 PHP 镜像。
-docker compose build php74 php86
+# 从仓库资源构建两个 PHP 镜像及包含 SQLite 的维护镜像。
+docker compose build php74 php86 maintenance
 
 # 使用本机已有镜像启动，不在启动时临时拉取或编译。
 docker compose up -d --no-build --pull never --wait
@@ -130,6 +130,7 @@ docker compose up -d --no-build --pull never --wait
 | `python3 scripts/smoke.py` | PHP 版本、演示数据、隐藏文件保护及不存在文件的响应 |
 | `python3 scripts/check-extensions.py` | 扩展加载、数学运算、图片、ZIP、APCu 等功能 |
 | `python3 scripts/check-redis.py` | 两个 PHP 版本的 Redis 认证、读写和过期 |
+| `python3 scripts/check-gogs-backup.py` | 用临时数据验证 SQLite WAL 快照、归档恢复、轮换和失败保护 |
 | `python3 scripts/check-logs.py` | Nginx、PHP、FPM、MySQL 的日志实际落盘 |
 
 扩展和 Redis 检查可指定运行时，例如 `python3 scripts/check-extensions.py php74`、`python3 scripts/check-redis.py php86`。
@@ -187,7 +188,7 @@ python3 scripts/offline.py build
 
 ```sh
 python3 scripts/offline.py verify
-docker compose build php74 php86
+docker compose build php74 php86 maintenance
 docker compose up -d --no-build --pull never --wait
 ```
 
@@ -219,7 +220,9 @@ git diff --check
 .
 ├── compose.yaml
 ├── init.sh                     # 一键初始化
-├── backups/mysql/              # 本地数据库备份，Git 忽略
+├── backups/mysql/              # MySQL 业务库备份，Git 忽略
+├── backups/gogs/               # Gogs 归档，Git 忽略
+├── maintenance/                # 维护镜像、SQLite 源码和校验清单
 ├── app/                        # 预留给后续应用
 ├── gogs/
 │   └── data/                   # 仓库、数据库和密钥，Git 忽略
@@ -277,7 +280,7 @@ MySQL 健康检查使用 `demo` 账号读取两张演示表；账号、密码或
 `maintenance` 复用 MySQL 镜像中的客户端，不启动第二个数据库，也不映射端口。它使用 `MYSQL_ROOT_PASSWORD` 通过内部网络连接 `mysql`，要求该账号允许容器网络连接。现有数据库的密码必须与 `.env` 一致。
 
 - 启动时检查，之后每 5 分钟检查一次。没有最近 24 小时内的备份时，导出全部业务库，包含数据、表结构、触发器、事件和存储过程。停机期间不会运行，启动后补做。
-- 备份使用 InnoDB 单事务快照，尽量避免同时修改表结构。排除 `mysql`、`sys`、`information_schema`、`performance_schema`，不含用户和授权、Redis 或 Gogs 数据。
+- 备份使用 InnoDB 单事务快照，尽量避免同时修改表结构。排除 `mysql`、`sys`、`information_schema`、`performance_schema`，不含 MySQL 用户和授权、Redis 或 Gogs 文件。Gogs 的 SQLite 和仓库由第 12 节的独立任务备份。
 - 归档写入 `backups/mysql/db-<UTC时间>.sql.gz`。压缩校验成功后才轮换，默认保留最近 `BACKUP_KEEP=7` 份，手动备份也参与轮换。失败后 60 秒重试。备份未加密，请另存重要副本到其他设备。
 
 ```sh
@@ -506,7 +509,42 @@ docker compose stop gogs
 docker compose up -d --wait gogs
 ```
 
-请单独备份 `gogs/data/`，其中包含 Gogs 配置、仓库、SSH 密钥和使用 SQLite 时的数据库。不要向仓库提交密码或私钥。
+### Gogs 自动备份与恢复
+
+现有 `maintenance` 同时负责 MySQL、Gogs 和日志轮转。维护镜像使用项目已有的 PHP 8.6 基础镜像编译 [SQLite 3.55.0 源码](https://www.sqlite.org/2026/sqlite-autoconf-3550000.tar.gz)，再将静态工具复制到 MySQL 镜像。源码随仓库保存在 `maintenance/`，构建时校验 SHA256，无需在线安装软件包。
+
+已有服务器同步代码后，先确认本机已有 `php:8.6.0-fpm` 和 `mysql:9.7.4.1`，再执行以下命令。全新安装已由 `init.sh` 处理。
+
+```sh
+mkdir -p backups/gogs
+docker compose build maintenance
+docker compose up -d --no-deps --wait maintenance
+docker compose logs --tail=30 maintenance
+ls -lht backups/gogs/
+```
+
+- 每 5 分钟检查一次。没有最近 24 小时的 Gogs 归档时自动执行，默认各自保留 `BACKUP_KEEP=7` 份 Gogs 和 MySQL 备份。全新环境尚未安装 Gogs 时自动跳过，完成安装后下一轮开始备份。
+- 只读挂载 `gogs/data/`，无需 Docker Socket。从 `gogs/data/gogs/conf/app.ini` 的 `[database]` 读取 SQLite 路径，建议使用 `/data/gogs/gogs.db`。仅支持位于挂载目录内的 SQLite 数据库，其他数据库类型会报错。
+- SQLite 使用在线快照并执行完整性检查。归档包含仓库、配置、SSH 密钥、附件、头像和数据库快照，排除 Gogs 日志及数据库临时文件。压缩与归档检查通过后才发布新文件并轮换。失败时保留旧备份，60 秒后重试。
+- SQLite 与仓库文件不保证处于同一时刻。重要迁移前可先 `docker compose stop gogs`，手动备份成功后再 `docker compose start gogs`。归档含私钥和账号数据，未加密，请限制权限并加密保存异地副本。
+
+手动备份（也参与轮换）和检查归档内容：
+
+```sh
+docker compose exec -T maintenance bash /maintenance.sh backup-gogs
+ls -lht backups/gogs/
+```
+
+恢复时先选定归档，在空目录中验证。Linux 上使用 root 解压以保留文件所有者。不要直接覆盖运行中的数据目录。
+
+```sh
+file=backups/gogs/替换为实际文件名.tar.gz
+check_dir=$(mktemp -d)
+gzip -t "$file" && sudo tar --numeric-owner -xzf "$file" -C "$check_dir"
+echo "$check_dir"
+```
+
+确认解压目录内有 `gogs/conf/app.ini`、SQLite 数据库、`git/` 和 `ssh/` 后，停止 Gogs 与维护服务，将现有 `gogs/data/` 完整移到安全位置。将验证过的目录作为新的 `gogs/data/`，检查文件属主和权限，先启动 Gogs 并验证登录和仓库，再启动维护服务。
 
 ## 13. 本地 HTTPS
 

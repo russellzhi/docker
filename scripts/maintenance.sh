@@ -57,6 +57,16 @@ rotate() (
 
 case "${1:-schedule}" in
     backup) backup ;;
+    backup-gogs)
+        bash /backup-gogs.sh "${2:-}"
+        files=()
+        for file in /gogs-backups/gogs-*.tar.gz; do
+            [[ $file =~ /gogs-[0-9]{8}T[0-9]{15}Z[.]tar[.]gz$ ]] && files+=("$file")
+        done
+        while (( ${#files[@]} > BACKUP_KEEP )); do
+            rm -- "${files[0]}"
+            files=("${files[@]:1}")
+        done ;;
     rotate) rotate ;;
     schedule)
         while :; do
@@ -64,6 +74,9 @@ case "${1:-schedule}" in
             failed=0
             if [[ -z $(find /backups -maxdepth 1 -type f -name 'db-????????T???????????????Z.sql.gz' -mmin -1440 -print -quit) ]]; then
                 bash "$0" backup || { echo 'Backup failed' >&2; failed=1; }
+            fi
+            if [[ -z $(find /gogs-backups -maxdepth 1 -type f -name 'gogs-????????T???????????????Z.tar.gz' -mmin -1440 -print -quit) ]]; then
+                bash "$0" backup-gogs scheduled || { echo 'Gogs backup failed' >&2; failed=1; }
             fi
             bash "$0" rotate || { echo 'Rotation failed' >&2; failed=1; }
             if (( failed )); then

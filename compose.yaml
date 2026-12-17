@@ -148,7 +148,9 @@ services:
 
   maintenance:
     container_name: maintenance
-    image: mysql:9.7.4.1
+    build:
+      context: ./maintenance
+      network: none
     entrypoint: ["bash", "/maintenance.sh"]
     tmpfs: [/var/lib/mysql]
     environment:
@@ -159,6 +161,9 @@ services:
     volumes:
       - ./scripts/maintenance.sh:/maintenance.sh:ro
       - ./backups/mysql:/backups
+      - ./backups/gogs:/gogs-backups
+      - ./gogs/data:/data:ro
+      - ./scripts/backup-gogs.sh:/backup-gogs.sh:ro
       - ./logs:/logs
     depends_on:
       mysql:
