@@ -6,11 +6,12 @@
 
 | 服务 | 固定版本 | 宿主机访问方式 | 容器内连接地址 |
 | --- | --- | --- | --- |
-| Nginx | 1.31.11 | `127.0.0.1:80`、`:8001`、`:8002` | `nginx:80` |
+| Nginx | 1.31.11 | `127.0.0.1:80`、`:8001`、`:8002`、`:18001`、`:18002`、`:3000`、`:13000` | `nginx:80` |
 | PHP 7.4 | 7.4.33 | 通过 demo1 访问 | `php74:9000`，FastCGI |
 | PHP 8.6 | 8.6.0 | 通过 demo2 访问 | `php86:9000`，FastCGI |
 | MySQL | 镜像 `9.7.4.1`，9.7 LTS | `127.0.0.1:3306` | `mysql:3306` |
 | Redis | 8.12.2 | 未映射宿主机端口 | `redis:6379` |
+| Gogs | 0.14.4 | <https://localhost:13000/>、SSH 2222 | `gogs:3000` |
 
 | 演示站点 | 浏览器地址 | PHP | 代码目录 | 数据表 |
 | --- | --- | --- | --- | --- |
@@ -33,7 +34,7 @@
 
 在项目根目录运行 `bash init.sh`。脚本仅在缺少 `.env` 时复制示例配置，校验离线资源，补齐缺失的基础镜像，构建 PHP，然后启动服务并等待健康检查。再次运行会利用构建缓存，镜像或配置变更时可能重建容器。日常启动见第 3 节。
 
-如需自定义数据库密码，请在**第一次启动前**复制并修改 `.env`。默认启动 6 个服务，包含自动备份和日志轮转的 `maintenance`。Xdebug 默认关闭，Gogs 与 HTTPS 需单独开启，见第 11 至 13 节。
+如需自定义数据库密码，请在**第一次启动前**复制并修改 `.env`。默认启动 7 个服务，包含自动备份和日志轮转的 `maintenance`。Xdebug 默认关闭，Gogs 随主项目启动，两个演示站点默认同时提供 HTTP 和 HTTPS，见第 11 至 13 节。
 
 ### 手动分步安装
 
@@ -52,7 +53,7 @@ mkdir -p backups/mysql
 python3 scripts/offline.py prepare
 
 # 拉取直接使用官方镜像的服务。
-docker compose pull nginx mysql redis
+docker compose pull nginx mysql redis gogs
 
 # 从仓库内的系统包和扩展源码编译两个 PHP 镜像。
 docker compose build php74 php86
@@ -66,6 +67,8 @@ docker compose ps
 首次编译包含较多扩展，耗时通常比单纯拉取镜像更长。启动顺序为 MySQL 健康后启动 PHP，PHP-FPM 就绪后启动 Nginx；Redis 独立启动，不作为 PHP 的强制依赖。
 
 ## 3. 日常启停与验证
+
+从独立部署的旧版 Gogs 升级时，请在更新代码前先到旧版 `app/gogs/` 目录执行 `docker compose down`，保留 `data/`。如果 Gogs 已由主项目管理，先在根目录执行 `docker compose stop gogs`。更新后、首次启动前，将旧的 `app/gogs/data/` 完整迁移至 `gogs/data/`，再运行 `docker compose up -d --wait`。若新旧目录均有数据，请先备份并核对，避免覆盖。
 
 ### 日常启停
 
@@ -111,6 +114,7 @@ docker compose up -d --no-build --pull never --wait
 - PHP 7.4 和 8.6 分别检查本容器的 PHP-FPM 9000 端口能否连接。
 - Redis 使用配置的密码认证，检查 `PING` 是否返回 `PONG`。
 - `maintenance` 检查最近一次维护循环是否成功。备份失败时查看 `docker compose logs maintenance`。
+- Gogs 检查容器内 HTTP 3000 端口的首页响应。
 - Nginx 没有独立健康检查，`--wait` 只确认容器正在运行。要验证网页能否正常访问，可打开第 1 节的两个演示地址或运行下方的冒烟测试。
 
 如果启动失败，先用 `docker compose ps -a` 查看所有容器状态，再用 `docker compose logs --tail=100 mysql` 查看日志，将 `mysql` 换成异常服务名即可。
@@ -155,7 +159,7 @@ docker compose up -d --no-build --pull never --wait
 | 已有资源锁时运行 `prepare` | 缺少 PHP 基础镜像时访问 Docker Hub；本地镜像齐全时仅校验 |
 | 运行 `verify` | 不联网，要求基础镜像和本地资源已存在 |
 | PHP 的编译步骤 | 不联网，直接安装本地 deb 包并编译本地源码 |
-| 首次拉取 Nginx / MySQL / Redis | 访问 Docker Hub |
+| 首次拉取 Nginx / MySQL / Redis / Gogs | 访问 Docker Hub |
 | 没有锁文件时重新建立资源集 | 需要 Docker Hub、Debian、PECL、GitHub |
 
 **本地依赖齐全不等于整个项目可以从零完全离线安装。** 基础镜像仍需提前存在于 Docker 中；如果官方删除对应镜像，仅凭本仓库不能重建它。仓库保留的依赖能够避免软件源、扩展源码下架导致的重新下载问题。
@@ -214,8 +218,8 @@ git diff --check
 ├── compose.yaml
 ├── init.sh                     # 一键初始化
 ├── backups/mysql/              # 本地数据库备份，Git 忽略
-├── app/gogs/
-│   ├── compose.yaml            # Gogs 独立部署配置，纳入 Git
+├── app/                        # 预留给后续应用
+├── gogs/
 │   └── data/                   # 仓库、数据库和密钥，Git 忽略
 ├── .env.example                # 演示密码配置模板
 ├── www/
@@ -241,9 +245,9 @@ git diff --check
 
 宿主机的 `www/` 挂载到容器内的 `/var/www/html`。从旧版升级时，如有未纳入 Git 的业务站点，请将它们从原 `html/` 迁移至 `www/`，确认没有同名文件冲突后再启动。执行 `docker compose up -d --wait` 应用新挂载，无需重新构建 PHP 镜像。
 
-`app/` 用于独立应用，仅 `app/gogs/compose.yaml` 纳入 Git。其他应用和 Gogs 运行数据均被忽略。主项目不会自动启动 Gogs，也不会把 `app/` 挂载给 PHP 或 Nginx。
+`app/` 预留给后续应用，Git 只保留 `.gitkeep` 占位文件。Gogs 使用根目录的 `compose.yaml`，仅将 `gogs/data/` 挂载至 Gogs 的 `/data`。
 
-`.env`、数据库数据、日志、额外 `www/` 站点和额外 `nginx/conf.d/` 配置均被 Git 忽略；两个 demo 站点及其虚拟主机为例外。业务代码和配置需要自行做好版本管理。克隆仓库不会带回这些被忽略的文件。
+`.env`、数据库数据、日志、额外 `www/` 站点和额外 `nginx/conf.d/` 配置均被 Git 忽略；两个 demo 站点及其虚拟主机、Gogs 代理配置为例外。业务代码和配置需要自行做好版本管理。克隆仓库不会带回这些被忽略的文件。
 
 ## 6. MySQL 与密码配置
 
@@ -474,33 +478,47 @@ docker compose exec -T php86 php -r 'echo json_encode(xdebug_info("mode")), PHP_
 
 输出 `["debug"]` 表示断点调试已开启，`[]` 表示所有 Xdebug 功能已关闭。关闭后扩展仍会加载，因此 `php -m` 中仍能看到 `xdebug`。
 
-## 12. 独立 Gogs（可选）
+## 12. Gogs 与 Nginx 反向代理
 
-在项目根目录执行 `bash scripts/gogs.sh`，脚本直接使用仓库中的 `app/gogs/compose.yaml` 启动 Gogs 0.14.4，并通过 curl 检查页面。首次缺少镜像时需要联网。也可以直接执行 `docker compose -f app/gogs/compose.yaml up -d`。
+在项目根目录运行 `docker compose up -d --wait` 即可同时启动 Gogs 和 PHP 环境。`docker compose down` 会一起关闭所有服务，保留宿主机上的 Gogs 数据。
 
-打开 <http://127.0.0.1:3000/> 完成安装。单机使用可选 SQLite3，数据库文件设为 `/data/gogs/gogs.db`，仓库根目录设为 `/data/git/gogs-repositories`，应用 URL 填 `http://127.0.0.1:3000/`，对外 SSH 端口填 `2222`。创建自己的管理员账号。两个端口仅绑定本机。
+| 入口 | 宿主机地址 | 转发方式 |
+| --- | --- | --- |
+| HTTPS（推荐） | <https://localhost:13000/> | Nginx 使用本地证书，在 Compose 默认网络内转发到 `http://gogs:3000` |
+| HTTP | <http://localhost:3000/> | Nginx 转发到同一个 Gogs 服务 |
+| Git SSH | `ssh://git@localhost:2222/用户名/仓库名.git` | 宿主机 2222 直连 Gogs 容器的 22 端口 |
+
+所有端口只绑定本机。Nginx 通过 Compose 默认网络动态解析 `gogs`，无需手动创建网络。单独停止 Gogs 后，Web 和 SSH 入口不可用，两个 PHP 站点仍可访问。
+
+### 首次安装
+
+打开 <https://localhost:13000/> 创建管理员账号。应用 URL 填 `https://localhost:13000/`，内部 HTTP 端口保留 `3000`，SSH 端口填 `2222`，域名填 `localhost`。TLS 由 Nginx 处理。单机可选 SQLite3，数据库路径填 `/data/gogs/gogs.db`，仓库根目录填 `/data/git/gogs-repositories`。已有实例应同步修改应用外部 URL，使克隆链接使用新地址。
+
+浏览器和 Git 默认可能不信任自签名证书。可在项目根目录为单次 Git 操作指定证书，替换示例中的用户名和仓库名。
 
 ```sh
-docker compose -f app/gogs/compose.yaml ps
-docker compose -f app/gogs/compose.yaml down
+git -c http.sslCAInfo="$PWD/nginx/certs/localhost.crt" clone https://localhost:13000/user/repo.git
+docker compose ps gogs
+docker compose stop gogs
+docker compose up -d --wait gogs
 ```
 
-Gogs 独立于主项目启停。请单独备份 `app/gogs/data/`，其中包含 Gogs 运行配置、仓库、SSH 密钥和使用 SQLite 时的数据库。请勿将密码或私钥写入受 Git 跟踪的 `compose.yaml`。
+请单独备份 `gogs/data/`，其中包含 Gogs 配置、仓库、SSH 密钥和使用 SQLite 时的数据库。不要向仓库提交密码或私钥。
 
-## 13. 本地 HTTPS（可选）
+## 13. 本地 HTTPS
 
-先启动主项目，再执行 `bash scripts/https.sh`。需要 OpenSSL 和 curl。脚本首次生成有效期 365 天的本地自签名证书，启动独立的 Nginx HTTPS 服务并验证两个站点。原有 HTTP 地址继续有效。
+执行 `docker compose up -d --wait` 后，同一个 Nginx 容器同时提供 HTTP 和 HTTPS。首次启动时，容器内的 OpenSSL 自动生成有效期 365 天的自签名证书，后续启动复用已有证书。证书覆盖 localhost 和 127.0.0.1。
 
 | 演示站点 | PHP | HTTP | HTTPS |
 | --- | --- | --- | --- |
 | demo1 | 7.4 | <http://localhost:8001/> | <https://localhost:18001/> |
 | demo2 | 8.6 | <http://localhost:8002/> | <https://localhost:18002/> |
 
-证书和私钥位于 `nginx/certs/`，不提交 Git。脚本不会修改系统信任库，浏览器可能提示证书不受信任。可用以下命令直接验证。证书到期时将原证书和私钥移到安全位置，移除 HTTPS 容器后重新运行脚本。
+证书和私钥位于 `nginx/certs/`，不提交 Git。脚本不会修改系统信任库，浏览器可能提示证书不受信任。可用以下命令直接验证。
 
 ```sh
+curl --cacert nginx/certs/localhost.crt https://localhost:18001/
 curl --cacert nginx/certs/localhost.crt https://localhost:18002/
-docker compose rm -sf https
 ```
 
-使用 `docker compose --profile https down` 可连同主项目一起关闭 HTTPS。下次按需运行 `bash scripts/https.sh`。修改演示站点配置后，运行 `docker compose restart https` 重新生成 TLS 站点配置。
+证书到期时，将原证书和私钥一起移至安全位置，执行 `docker compose restart nginx` 重新生成。若只缺少其中一个文件，启动脚本会报错以保护已有文件。修改站点配置后，可执行 `docker compose exec nginx nginx -t && docker compose exec nginx nginx -s reload` 检查并应用配置。

@@ -4,9 +4,15 @@ services:
     image: nginx:1.31.11
     ports:
       - "127.0.0.1:80:80"
+      - "127.0.0.1:3000:3000"
+      - "127.0.0.1:13000:13000"
       - "127.0.0.1:8001:8001"
       - "127.0.0.1:8002:8002"
+      - "127.0.0.1:18001:18001"
+      - "127.0.0.1:18002:18002"
     volumes:
+      - ./nginx/certs:/certs
+      - ./nginx/ensure-cert.sh:/docker-entrypoint.d/40-ensure-cert.sh:ro
       - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
       - ./nginx/conf.d:/etc/nginx/conf.d:ro
       - ./www:/var/www/html:ro
@@ -167,25 +173,18 @@ services:
     restart: unless-stopped
     logging: *logging
 
-  https:
-    profiles: [https]
-    image: nginx:1.31.11
+  gogs:
+    container_name: gogs
+    image: gogs/gogs:0.14.4
     ports:
-      - "127.0.0.1:18001:18001"
-      - "127.0.0.1:18002:18002"
+      - "127.0.0.1:2222:22"
     volumes:
-      - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
-      - ./nginx/conf.d/demo1.com.conf:/sites/demo1.conf:ro
-      - ./nginx/conf.d/demo2.com.conf:/sites/demo2.conf:ro
-      - ./nginx/certs:/certs:ro
-      - ./nginx/https.sh:/https.sh:ro
-      - ./www:/var/www/html:ro
-      - ./logs/nginx:/var/log/nginx
-    entrypoint: ["sh", "/https.sh"]
-    depends_on:
-      php74:
-        condition: service_healthy
-      php86:
-        condition: service_healthy
+      - ./gogs/data:/data
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "--max-time", "4", "-o", "/dev/null", "http://127.0.0.1:3000/"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+      start_period: 10s
     restart: unless-stopped
     logging: *logging

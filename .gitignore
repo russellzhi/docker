@@ -3,9 +3,8 @@ mysql/data/
 redis/data/
 logs/
 /app/*
-!/app/gogs/
-/app/gogs/*
-!/app/gogs/compose.yaml
+!/app/.gitkeep
+/gogs/data/
 /php/resources/**/*.part
 /php/resources/**/debs/partial/
 /php/resources/**/debs/lock
@@ -17,6 +16,7 @@ logs/
 /nginx/conf.d/*
 !/nginx/conf.d/demo1.com.conf
 !/nginx/conf.d/demo2.com.conf
+!/nginx/conf.d/gogs.conf
 
 /backups/
 /nginx/certs/
