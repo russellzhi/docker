@@ -1,0 +1,1758 @@
+{
+  "schema": 1,
+  "runtimes": {
+    "php74": {
+      "base": "php:7.4.33-fpm",
+      "base_id": "sha256:3ac7c8c74b2b047c7cb273469d74fc0d59b857aa44043e6ea6a0084372811d5b",
+      "repo_digests": [
+        "php@sha256:3ac7c8c74b2b047c7cb273469d74fc0d59b857aa44043e6ea6a0084372811d5b"
+      ],
+      "architecture": "amd64",
+      "php_version": "7.4.33",
+      "packages": [
+        "libpng-dev",
+        "libjpeg-dev",
+        "libfreetype6-dev",
+        "libwebp-dev",
+        "libicu-dev",
+        "libzip-dev",
+        "libpq-dev",
+        "libxml2-dev",
+        "libxslt1-dev",
+        "libgmp-dev",
+        "libbz2-dev",
+        "libldap2-dev",
+        "libsasl2-dev",
+        "libtidy-dev",
+        "libmagickwand-dev",
+        "unzip",
+        "git"
+      ],
+      "extension_sources": {
+        "redis": "https://pecl.php.net/get/redis-6.3.0.tgz",
+        "apcu": "https://pecl.php.net/get/apcu-5.1.28.tgz",
+        "imagick": "https://pecl.php.net/get/imagick-3.8.1.tgz"
+      },
+      "files": {
+        "debs/automake_1%3a1.16.3-2_all.deb": {
+          "size": 814456,
+          "sha256": "720feb778ab6c33a28edf5815b747a7082b01ba358551cd35e99db8dfe73a136"
+        },
+        "debs/autotools-dev_20180224.1+nmu1_all.deb": {
+          "size": 77120,
+          "sha256": "4932c2822038fca21208891a7d977ac45e84d4a1c412c6499bae68649740f390"
+        },
+        "debs/fontconfig-config_2.13.1-4.2_all.deb": {
+          "size": 280916,
+          "sha256": "48afb6ad7d15e6104a343b789f73697301ad8bff77b69927bc998f5a409d8e90"
+        },
+        "debs/fontconfig_2.13.1-4.2_amd64.deb": {
+          "size": 416520,
+          "sha256": "c594a100759ef7c94149359cf4d2da5fb59ef30474c7a2dde1e049d32b9c478a"
+        },
+        "debs/fonts-dejavu-core_2.37-2_all.deb": {
+          "size": 1068896,
+          "sha256": "1f67421437b6eb18669d2868e3e02cb88668683d635198142f48aacc5b397118"
+        },
+        "debs/gir1.2-freedesktop_1.66.1-1+b1_amd64.deb": {
+          "size": 33416,
+          "sha256": "60d8f35f0d67548088525543e3ff9e00934ebb5bfe7639afa45e5740e024f991"
+        },
+        "debs/gir1.2-gdkpixbuf-2.0_2.42.2+dfsg-1+deb11u5_amd64.deb": {
+          "size": 20504,
+          "sha256": "d0931117b1b7957ff7f4908bd511839aa7f1c483b761c3b57f57971bf2110266"
+        },
+        "debs/gir1.2-glib-2.0_1.66.1-1+b1_amd64.deb": {
+          "size": 150864,
+          "sha256": "1163a4e7eb095e37752739c0065bad50fa2177c13a87e7c1b0d44ed517fe8c91"
+        },
+        "debs/gir1.2-rsvg-2.0_2.50.3+dfsg-1+deb11u1_amd64.deb": {
+          "size": 30172,
+          "sha256": "729c8dadb4cabfc7b5a7f1b10300a4b30019d7b17e75cc93d5e451d3865c8de4"
+        },
+        "debs/git-man_1%3a2.30.2-1+deb11u5_all.deb": {
+          "size": 1830536,
+          "sha256": "35502107222e8892b94df45b1548f466ad3d1264582fe8d3bd3c1018ca77919a"
+        },
+        "debs/git_1%3a2.30.2-1+deb11u5_amd64.deb": {
+          "size": 5568184,
+          "sha256": "03fbc9ed1a40f226cc0d5d2cdbbb6fbd47d6b82115c3b694da3b005a52c9a76c"
+        },
+        "debs/icu-devtools_67.1-7+deb11u1_amd64.deb": {
+          "size": 201388,
+          "sha256": "8b9102a0773b05115aa95569f9ef4f081c3dc5c2aafb503090821efedc7218e5"
+        },
+        "debs/imagemagick-6-common_8%3a6.9.11.60+dfsg-1.3+deb11u16_all.deb": {
+          "size": 220432,
+          "sha256": "7ee09a333ac5ce0cebeaef2324e9ab9f2beff4eb8d6661b684997945ce56e5b4"
+        },
+        "debs/libaom0_1.0.0.errata1-3+deb11u2_amd64.deb": {
+          "size": 1120968,
+          "sha256": "2c7c152fe95586adaf6803e0d0317e55a1ed229269102e3dc134945e65372bca"
+        },
+        "debs/libblkid-dev_2.36.1-8+deb11u2_amd64.deb": {
+          "size": 224856,
+          "sha256": "2f105d3a124ec1ac5cef9b2f87057856a17f1b9c852423a041e353707cabefd6"
+        },
+        "debs/libblkid1_2.36.1-8+deb11u2_amd64.deb": {
+          "size": 193528,
+          "sha256": "be6ec9f14626174a34e27f8ca0c8be5531c07f22266fed4738c978af7f575ab2"
+        },
+        "debs/libbrotli-dev_1.0.9-2+b2_amd64.deb": {
+          "size": 288116,
+          "sha256": "520ef8f3af1a190ac2ce5954c0e42c8e6b80a593124f97e813be33e9e068ffc3"
+        },
+        "debs/libbsd0_0.11.3-1+deb11u1_amd64.deb": {
+          "size": 107800,
+          "sha256": "6ec5a08a4bb32c0dc316617f4bbefa8654c472d1cd4412ab8995f3955491f4a8"
+        },
+        "debs/libbz2-dev_1.0.8-4_amd64.deb": {
+          "size": 30064,
+          "sha256": "88195859736fa4686d220736f4adfefea09638be4d04bc3b7804f67237c0c336"
+        },
+        "debs/libcairo-gobject2_1.16.0-5_amd64.deb": {
+          "size": 125364,
+          "sha256": "a046d3ca805d4151029941fae736bfdf1c6f3dbcf1bd581102bd5ad844ea013e"
+        },
+        "debs/libcairo-script-interpreter2_1.16.0-5_amd64.deb": {
+          "size": 162720,
+          "sha256": "c1c47955283d36ccadbdfd88eef515063d28fdc20c751d70c863b18ca190ec8a"
+        },
+        "debs/libcairo2-dev_1.16.0-5_amd64.deb": {
+          "size": 738860,
+          "sha256": "a8ba01e9d19a1a4f512e7fa1ba1c089e2ace1a5b08733e167b9bea3fe86766de"
+        },
+        "debs/libcairo2_1.16.0-5_amd64.deb": {
+          "size": 694052,
+          "sha256": "b27210c0cf7757120e871abeba7de12a5cf94727a2360ecca5eb8e50ca809d12"
+        },
+        "debs/libcurl3-gnutls_7.74.0-1.3+deb11u16_amd64.deb": {
+          "size": 344060,
+          "sha256": "2864b18a9beba8e1f7452879b292043c3cfd09a5df0aacf8b6a723ff90810940"
+        },
+        "debs/libdatrie1_0.2.13-1_amd64.deb": {
+          "size": 42720,
+          "sha256": "3544f2cf26039fade9c7e7297dde1458b8386442c3b0fc26fdf10127433341c1"
+        },
+        "debs/libdav1d4_0.7.1-3+deb11u1_amd64.deb": {
+          "size": 331264,
+          "sha256": "421040561c52068acb17638b7b2cfc3ec328f56539f6cb947d746a36a742f60c"
+        },
+        "debs/libde265-0_1.0.11-0+deb11u4_amd64.deb": {
+          "size": 180444,
+          "sha256": "062fa5d58c1ba1efe5518c5f6c5e4b87effa614aea3f23df30cda645ecbcd698"
+        },
+        "debs/libdeflate-dev_1.7-1_amd64.deb": {
+          "size": 46856,
+          "sha256": "fc95c11795f2efd14b59db87214929879c5019bb1af3e77925019c39a57cffa4"
+        },
+        "debs/libdeflate0_1.7-1_amd64.deb": {
+          "size": 53112,
+          "sha256": "dadaf0d28360f6eb21ad389b2e0f12f8709c9de539b28de9c11d7ec7043dec95"
+        },
+        "debs/libdjvulibre-dev_3.5.28-2.2~deb11u1_amd64.deb": {
+          "size": 2400300,
+          "sha256": "47230e4bd5e66ac5fa5b98b3432946ab5c39a2c3c80ebcc34534244b6c3a8801"
+        },
+        "debs/libdjvulibre-text_3.5.28-2.2~deb11u1_all.deb": {
+          "size": 62076,
+          "sha256": "e6dfe36e40a929bc6d52a982b411d29d9b17ad4e21a027138b6da00820db889b"
+        },
+        "debs/libdjvulibre21_3.5.28-2.2~deb11u1_amd64.deb": {
+          "size": 591684,
+          "sha256": "91da28e07f402d238dabf4caea1db011f25df7114b48a89e95ff6a23e7836ebf"
+        },
+        "debs/libelf1_0.183-1_amd64.deb": {
+          "size": 165284,
+          "sha256": "e1ad132d502b255023c222d0cae1d02ca941f6b68fd0e9b908c6004cc326592c"
+        },
+        "debs/liberror-perl_0.17029-1_all.deb": {
+          "size": 30992,
+          "sha256": "594083f3588e82b725f2b0532c0fc85f7c9e306fcac26ba4401572d214d90c72"
+        },
+        "debs/libexif-dev_0.6.22-3+deb11u1_amd64.deb": {
+          "size": 101208,
+          "sha256": "f78a85d49c8ee099958f2d615725f2d745a3603eb17cc42c373ad071339ff8cd"
+        },
+        "debs/libexif12_0.6.22-3+deb11u1_amd64.deb": {
+          "size": 375128,
+          "sha256": "318a5d96c3104690df0509664ff51915299ae25e36b468789a86cb19a7d1627c"
+        },
+        "debs/libexpat1-dev_2.2.10-2+deb11u7_amd64.deb": {
+          "size": 142576,
+          "sha256": "464d9f570468468c3641a73b1b649211ec2f259ce4d9b6570efaaf3be493d7c3"
+        },
+        "debs/libexpat1_2.2.10-2+deb11u7_amd64.deb": {
+          "size": 99160,
+          "sha256": "2222da786f50af548dbd4080aaa72c91d79dd29911d76e077a0a2ceaf08a057d"
+        },
+        "debs/libffi-dev_3.3-6_amd64.deb": {
+          "size": 56504,
+          "sha256": "ca2c71d9c68b1944b689606f12acf8023bad1b5083e8413894fd41ad0b977d20"
+        },
+        "debs/libfftw3-double3_3.3.8-2_amd64.deb": {
+          "size": 732524,
+          "sha256": "803e7dfe9333199cabc58a95fb9e613fb9802e4937145ee30cf34b54ce582233"
+        },
+        "debs/libfontconfig-dev_2.13.1-4.2_amd64.deb": {
+          "size": 368036,
+          "sha256": "7655d4238ee7e6ced13501006d20986cbf9ff08454a4e502d5aa399f83e28876"
+        },
+        "debs/libfontconfig1-dev_2.13.1-4.2_amd64.deb": {
+          "size": 237784,
+          "sha256": "a19502912fb57c1e9c87efbd7b7adad7f1c1b793164580ddf02168f0cfec59fb"
+        },
+        "debs/libfontconfig1_2.13.1-4.2_amd64.deb": {
+          "size": 347116,
+          "sha256": "b92861827627a76e74d6f447a5577d039ef2f95da18af1f29aa98fb96baea4c1"
+        },
+        "debs/libfreetype-dev_2.10.4+dfsg-1+deb11u2_amd64.deb": {
+          "size": 571480,
+          "sha256": "7e05b3cb94e5b3590189285e842df442c15eff04ecefb8a88287997daed27308"
+        },
+        "debs/libfreetype6-dev_2.10.4+dfsg-1+deb11u2_amd64.deb": {
+          "size": 82660,
+          "sha256": "59872ad7e4e46c09747d0d4ad1001aa0858dbf6318069e728f5cf474ed92e0d0"
+        },
+        "debs/libfreetype6_2.10.4+dfsg-1+deb11u2_amd64.deb": {
+          "size": 417904,
+          "sha256": "85280a9859a98062b8216e8f27ecce3d19a46d9e95c990faeab396a054c8a634"
+        },
+        "debs/libfribidi0_1.0.8-2+deb11u1_amd64.deb": {
+          "size": 64944,
+          "sha256": "690a889adfbe4e656e33b512dc1099cf29328632d684527dcfd4862810c5ee56"
+        },
+        "debs/libgdk-pixbuf-2.0-0_2.42.2+dfsg-1+deb11u5_amd64.deb": {
+          "size": 147684,
+          "sha256": "46846ae80ce74e039687f9484e53d26095fd4e422a690154947a081e7b0c72e2"
+        },
+        "debs/libgdk-pixbuf-2.0-dev_2.42.2+dfsg-1+deb11u5_amd64.deb": {
+          "size": 57528,
+          "sha256": "6e1a3b1f74d98ed357ab138b752731a172755e7d41c4fe6e42f8329c73742c00"
+        },
+        "debs/libgdk-pixbuf2.0-bin_2.42.2+dfsg-1+deb11u5_amd64.deb": {
+          "size": 26300,
+          "sha256": "99cf523f2ae2c190b2d242c528849f9f322af790e188fe98e77054765ef26d42"
+        },
+        "debs/libgdk-pixbuf2.0-common_2.42.2+dfsg-1+deb11u5_all.deb": {
+          "size": 320632,
+          "sha256": "1d6a38b3781e71c62f71fcc2a6135eb0722e2e688b645679b252c760832f4154"
+        },
+        "debs/libgirepository-1.0-1_1.66.1-1+b1_amd64.deb": {
+          "size": 96744,
+          "sha256": "787e913bf56f19bc54720c3463ab8afe1cc9442536fde31e2a36afc3939f28c9"
+        },
+        "debs/libglib2.0-0_2.66.8-1+deb11u8_amd64.deb": {
+          "size": 1376856,
+          "sha256": "210ded05eb49e8ea1847011bdcb70d0ac8614138b030bb944fe78a1fcf46aca1"
+        },
+        "debs/libglib2.0-bin_2.66.8-1+deb11u8_amd64.deb": {
+          "size": 142768,
+          "sha256": "b6272eddeb54be8f6a835ea9bc508dbfe93f5dff6be262621b002025d8101e22"
+        },
+        "debs/libglib2.0-data_2.66.8-1+deb11u8_all.deb": {
+          "size": 1177324,
+          "sha256": "57d65495f7003364ac02a6e12d54b4561bf1d7e861132a83043aceb4854c6f05"
+        },
+        "debs/libglib2.0-dev-bin_2.66.8-1+deb11u8_amd64.deb": {
+          "size": 181556,
+          "sha256": "7ae11131ba9ee50a652eb74df9d262d09257334208870f1df394cc62f703afb0"
+        },
+        "debs/libglib2.0-dev_2.66.8-1+deb11u8_amd64.deb": {
+          "size": 1583896,
+          "sha256": "452437a79312aa62f714381060f591ebcaeb996b5fc869e1927919368a155b17"
+        },
+        "debs/libgmp-dev_2%3a6.2.1+dfsg-1+deb11u1_amd64.deb": {
+          "size": 642656,
+          "sha256": "500dc89f80630f821956b27eaac69765a0c3189a7b1a5892c84594a7bed5a99e"
+        },
+        "debs/libgmpxx4ldbl_2%3a6.2.1+dfsg-1+deb11u1_amd64.deb": {
+          "size": 337504,
+          "sha256": "687a7fef6b90181382cea4eba80843796566d78c6a00ff79014cd9679a2708ab"
+        },
+        "debs/libgraphite2-3_1.3.14-1_amd64.deb": {
+          "size": 81216,
+          "sha256": "31113b9e20c89d3b923da0540d6f30535b8d14f32e5904de89e34537fa87d59a"
+        },
+        "debs/libharfbuzz0b_2.7.4-1_amd64.deb": {
+          "size": 1470556,
+          "sha256": "c76825341b5877240ff2511a376844a50ffda19d9d019ae65a5b3a97f9a1a183"
+        },
+        "debs/libheif1_1.11.0-1+deb11u2_amd64.deb": {
+          "size": 191548,
+          "sha256": "1f7fc725f837c9b6f9a3eaf92675d8cbe5477ca434973fb2fe29c26f0dd45787"
+        },
+        "debs/libice-dev_2%3a1.0.10-1_amd64.deb": {
+          "size": 67052,
+          "sha256": "9d111d7e07104f7b9cc284d32e811ab01f376613f163b0580fbd7b61440ff669"
+        },
+        "debs/libice6_2%3a1.0.10-1_amd64.deb": {
+          "size": 58540,
+          "sha256": "452796e565c9d42386bd59990000ae9c37d85e142e00ee2b14df0787e2bbf970"
+        },
+        "debs/libicu-dev_67.1-7+deb11u1_amd64.deb": {
+          "size": 9590488,
+          "sha256": "40de59dc02e832f97dabffa0ae0f7b15c1d73761723ae6388dbff450c4a5d9c6"
+        },
+        "debs/libicu67_67.1-7+deb11u1_amd64.deb": {
+          "size": 8624436,
+          "sha256": "ecfff52234ff7c806073f42f1f1c7181f557fd2cd4e7313c8578aaf7e6c19146"
+        },
+        "debs/libilmbase-dev_2.5.4-1_amd64.deb": {
+          "size": 159516,
+          "sha256": "a3062a15de35e0ea661a1ccf8bdd85609e17959c495ae9d14967a026f91fa7e7"
+        },
+        "debs/libilmbase25_2.5.4-1_amd64.deb": {
+          "size": 202344,
+          "sha256": "54b96a6eec874273fedfcd11e2af695a91830a18b3587ac0d7a68e115a82dc2a"
+        },
+        "debs/libjbig-dev_2.1-3.1+b2_amd64.deb": {
+          "size": 30468,
+          "sha256": "6ca760f67d2f482d269d4e1d4cfc5f9c5f7247afb012266db40e773a63ef7048"
+        },
+        "debs/libjbig0_2.1-3.1+b2_amd64.deb": {
+          "size": 30964,
+          "sha256": "9646d69eefce505407bf0437ea12fb7c2d47a3fd4434720ba46b642b6dcfd80f"
+        },
+        "debs/libjpeg-dev_1%3a2.0.6-4_amd64.deb": {
+          "size": 67792,
+          "sha256": "147a736e2eed59e0a2592436b28c410fd59eb18da5912925160496a8e65560e7"
+        },
+        "debs/libjpeg62-turbo-dev_1%3a2.0.6-4_amd64.deb": {
+          "size": 278288,
+          "sha256": "a3e7ccd1a02c147867e5bf29dd35e16246ad4def19421e73e46fee51fe487baf"
+        },
+        "debs/libjpeg62-turbo_1%3a2.0.6-4_amd64.deb": {
+          "size": 150636,
+          "sha256": "28de780a1605cf501c3a4ebf3e588f5110e814b208548748ab064100c32202ea"
+        },
+        "debs/liblcms2-2_2.12~rc1-2+deb11u1_amd64.deb": {
+          "size": 150088,
+          "sha256": "b507eb86e607315d90637c4dc000c2c1a18ac21774ff4984486c1c3f53456fbf"
+        },
+        "debs/liblcms2-dev_2.12~rc1-2+deb11u1_amd64.deb": {
+          "size": 1894892,
+          "sha256": "f449f1bf9793d0d8f0c0ba3be50467670a5791aeb5a2f962c5061ceb8c6364cf"
+        },
+        "debs/libldap2-dev_2.4.57+dfsg-3+deb11u1_amd64.deb": {
+          "size": 341240,
+          "sha256": "92aed676e28d6f23650961deee781e5b92d64be47bae98d103ad752335bfe126"
+        },
+        "debs/liblqr-1-0-dev_0.4.2-2.1_amd64.deb": {
+          "size": 72216,
+          "sha256": "75348442acbc628f90857bad931a90d5250daa24a2e4939fa32b626bc19547d5"
+        },
+        "debs/liblqr-1-0_0.4.2-2.1_amd64.deb": {
+          "size": 29116,
+          "sha256": "8a9080533fab9e1c6b64b14450edeca82b56a8886c24285da05743fbd26f19dc"
+        },
+        "debs/libltdl-dev_2.4.6-15_amd64.deb": {
+          "size": 161556,
+          "sha256": "a85c48b856f037abc02cc80a06162dbbba00b91c0c198a31c856a7fb15f75d3f"
+        },
+        "debs/libltdl7_2.4.6-15_amd64.deb": {
+          "size": 390700,
+          "sha256": "52a0a21e06bb89038a3ab6949020228fbf9dd7897e027233cf0a8c2d111d6c10"
+        },
+        "debs/liblzma-dev_5.2.5-2.1~deb11u2_amd64.deb": {
+          "size": 229808,
+          "sha256": "34e4e6f7a56b9458b7dab8afcba03b23fe5a131821f28cf8beaf72c9d2ea3646"
+        },
+        "debs/liblzma5_5.2.5-2.1~deb11u2_amd64.deb": {
+          "size": 168720,
+          "sha256": "6b6bacee48d637b86bb28e63a868831d2e7195926fc8bc4dcd060fd52e5e63d3"
+        },
+        "debs/liblzo2-2_2.10-2_amd64.deb": {
+          "size": 56912,
+          "sha256": "4f08e092c76e425295a498cd547dc9b8f6a595473f3020ab8c96309b29872636"
+        },
+        "debs/libmagickcore-6-arch-config_8%3a6.9.11.60+dfsg-1.3+deb11u16_amd64.deb": {
+          "size": 183996,
+          "sha256": "357fe18c694cda5213019ff954885e4383a28ef23c169282449c52a00696744b"
+        },
+        "debs/libmagickcore-6-headers_8%3a6.9.11.60+dfsg-1.3+deb11u16_all.deb": {
+          "size": 50948,
+          "sha256": "afb30d8dee73fcb3f8a960fa3261de3e10f64231d9b36187b7c0af73e728324a"
+        },
+        "debs/libmagickcore-6.q16-6-extra_8%3a6.9.11.60+dfsg-1.3+deb11u16_amd64.deb": {
+          "size": 227316,
+          "sha256": "36ba14713e56148e9b5f34acc334f59e4a4f1b359f2a099c6e45c329b24492e5"
+        },
+        "debs/libmagickcore-6.q16-6_8%3a6.9.11.60+dfsg-1.3+deb11u16_amd64.deb": {
+          "size": 1841252,
+          "sha256": "012bd4584c4ec8a20b03a258bdd130862f6272cdec9aefc452f6bba600ec51ef"
+        },
+        "debs/libmagickcore-6.q16-dev_8%3a6.9.11.60+dfsg-1.3+deb11u16_amd64.deb": {
+          "size": 1164784,
+          "sha256": "1615c36fef7055f5ffd6f693d9846df9d9685e8af3aed774baa8e3208c74708e"
+        },
+        "debs/libmagickwand-6-headers_8%3a6.9.11.60+dfsg-1.3+deb11u16_all.deb": {
+          "size": 10496,
+          "sha256": "a5ff9e5166097917fc64cf51d842cecd8918e85795ecffe07295dfdb63f7e8df"
+        },
+        "debs/libmagickwand-6.q16-6_8%3a6.9.11.60+dfsg-1.3+deb11u16_amd64.deb": {
+          "size": 461888,
+          "sha256": "66ad55b5b713a420b87c05fdb07149d57c7ebbe16199863198ceb911e034359e"
+        },
+        "debs/libmagickwand-6.q16-dev_8%3a6.9.11.60+dfsg-1.3+deb11u16_amd64.deb": {
+          "size": 460780,
+          "sha256": "b258e0be8f8420cd685bd82b8243b4ba459d7724ef361fb16967c586c691d132"
+        },
+        "debs/libmagickwand-dev_8%3a6.9.11.60+dfsg-1.3+deb11u16_all.deb": {
+          "size": 1324,
+          "sha256": "050d416c2437fedc84cc512b3c9be2968cd1f29cd1a0ed4a096810ed8918b86d"
+        },
+        "debs/libmd0_1.0.3-3_amd64.deb": {
+          "size": 27972,
+          "sha256": "9e425b3c128b69126d95e61998e1b5ef74e862dd1fc953d91eebcc315aea62ea"
+        },
+        "debs/libmount-dev_2.36.1-8+deb11u2_amd64.deb": {
+          "size": 78084,
+          "sha256": "639cd355bf0e646f3d9c6d3743e17119165c25a76f41b792771a6e8e7aba8328"
+        },
+        "debs/libmount1_2.36.1-8+deb11u2_amd64.deb": {
+          "size": 211780,
+          "sha256": "43e68214dd58fefe97ec14b131285aadca94167cd7b8f7d765c60f93909eda6e"
+        },
+        "debs/libmpdec3_2.5.1-1_amd64.deb": {
+          "size": 87652,
+          "sha256": "816404866f754d5662d69db50072018dccb78cf372fc38e0be961fab0f57d741"
+        },
+        "debs/libncursesw6_6.2+20201114-2+deb11u2_amd64.deb": {
+          "size": 132344,
+          "sha256": "70ed9c6f35a9de73a01b042d740d92c46bbc0392ca4e63ee984417bd8a4eca3a"
+        },
+        "debs/libnuma1_2.0.12-1+b1_amd64.deb": {
+          "size": 26260,
+          "sha256": "5a0d21a96ec7a5d50e0c2352ac086dde7dd9cd6018f80f2a74ec6fd4dd47b4bf"
+        },
+        "debs/libopenexr-dev_2.5.4-2+deb11u1_amd64.deb": {
+          "size": 159668,
+          "sha256": "f2e2b72da8a278c728606f570aeb954bd7f9002b7be5b7ad6a301df666f847da"
+        },
+        "debs/libopenexr25_2.5.4-2+deb11u1_amd64.deb": {
+          "size": 689068,
+          "sha256": "6f2362e89e840e80b6c582a9c7707659a037356dd3e39576700a4e5d9fa2ee58"
+        },
+        "debs/libopenjp2-7-dev_2.4.0-3+deb11u3_amd64.deb": {
+          "size": 202920,
+          "sha256": "7dfa8b71349ac0eb6433cf78170900cb7d2b6ed7d7d8172d2e8b2833b97d1204"
+        },
+        "debs/libopenjp2-7_2.4.0-3+deb11u3_amd64.deb": {
+          "size": 172372,
+          "sha256": "7c10e5ef95bbdf3909790789b36849d7e68846682302087729cd1390a85513a7"
+        },
+        "debs/libpango-1.0-0_1.46.2-3_amd64.deb": {
+          "size": 191384,
+          "sha256": "cfb3079a7397cc7d50eabe28ea70ce15ba371c84efafd8f8529ee047e667f523"
+        },
+        "debs/libpangocairo-1.0-0_1.46.2-3_amd64.deb": {
+          "size": 50648,
+          "sha256": "f0489372e4bcb153d750934eb3cddd9104bc3a46d564aa10bef320ba89681d37"
+        },
+        "debs/libpangoft2-1.0-0_1.46.2-3_amd64.deb": {
+          "size": 62240,
+          "sha256": "78067d7222459902e22da6b4c1ab8ee84940752d25a5f3dea1a43f846a8562e3"
+        },
+        "debs/libpcre16-3_2%3a8.39-13_amd64.deb": {
+          "size": 259272,
+          "sha256": "04ef146b0119a8a5ab1df09d990bd61a45bf99d2989aa248ebc7f72dbb99544e"
+        },
+        "debs/libpcre2-16-0_10.36-2+deb11u1_amd64.deb": {
+          "size": 232152,
+          "sha256": "386fc5684d0339469f0910aefc96f12d2b058dc22d096605f483a56475a37d39"
+        },
+        "debs/libpcre2-32-0_10.36-2+deb11u1_amd64.deb": {
+          "size": 220208,
+          "sha256": "b6d6b388adb390aae0690c0398b813222b0ed16a1705b8fb2acd1d190c03936a"
+        },
+        "debs/libpcre2-dev_10.36-2+deb11u1_amd64.deb": {
+          "size": 733492,
+          "sha256": "bd4bf9a13dc86c14b6ed8d822d5c8eb66b80418fe8a0484fe1cd6836a8381c49"
+        },
+        "debs/libpcre2-posix2_10.36-2+deb11u1_amd64.deb": {
+          "size": 49148,
+          "sha256": "f19dc0b4145836eb0c5ce462e16f546fb5298b9186d760d829cd0c171d0a2afd"
+        },
+        "debs/libpcre3-dev_2%3a8.39-13_amd64.deb": {
+          "size": 650124,
+          "sha256": "e588a2bd07e2770ad2fa9e3b02e359d3ff3c6f0c17a809365d3e97da7b0e64e0"
+        },
+        "debs/libpcre32-3_2%3a8.39-13_amd64.deb": {
+          "size": 249648,
+          "sha256": "961135f3ff2d00c2e46640b9730d9ddef80ae9d9037e2ec882ee8f6ce5dd48c9"
+        },
+        "debs/libpcrecpp0v5_2%3a8.39-13_amd64.deb": {
+          "size": 152172,
+          "sha256": "79e15b8d31f8561ad1c19f8c280d0a9fe280f7872701ef53c9bdfce6b3015a18"
+        },
+        "debs/libpixman-1-0_0.40.0-1.1~deb11u1_amd64.deb": {
+          "size": 543004,
+          "sha256": "1d0b392aec96fc3dc9c9cffa1241f4abfa7be0282f3451fce72492a934477c3e"
+        },
+        "debs/libpixman-1-dev_0.40.0-1.1~deb11u1_amd64.deb": {
+          "size": 560676,
+          "sha256": "507222a8a26f211f38b8f502f2347242e14c8c995f34afe9fb9af9c6c21997e7"
+        },
+        "debs/libpng-dev_1.6.37-3+deb11u4_amd64.deb": {
+          "size": 298892,
+          "sha256": "b0af35e1ee414b1503e84b8d76fd55d69f42e8899363e26a2e41817a18b82e04"
+        },
+        "debs/libpng16-16_1.6.37-3+deb11u4_amd64.deb": {
+          "size": 295488,
+          "sha256": "810c4e85476d834a93eadfe4709f42d29969d63d64f0ce1668db131798662a5f"
+        },
+        "debs/libpq-dev_13.23-0+deb11u4_amd64.deb": {
+          "size": 147896,
+          "sha256": "1dc085f730cf9a71065d057940e912822b3f3d84afe825cd8f9d24048054b23b"
+        },
+        "debs/libpq5_13.23-0+deb11u4_amd64.deb": {
+          "size": 188688,
+          "sha256": "38011db1754b95a82cb41dde08b47d20929f2dfb67dc3dbb998c7ac4707fffc3"
+        },
+        "debs/libpthread-stubs0-dev_0.4-1_amd64.deb": {
+          "size": 5344,
+          "sha256": "54632f160e1e8a43656a87195a547391038c4ca0f53291b849cd4457ba5dfde9"
+        },
+        "debs/libpython3-stdlib_3.9.2-3_amd64.deb": {
+          "size": 21400,
+          "sha256": "f903a5e24fd155cf09f25823a75c95a7de03a408ab699fe05c2c2930cbe018e3"
+        },
+        "debs/libpython3.9-minimal_3.9.2-1+deb11u7_amd64.deb": {
+          "size": 806628,
+          "sha256": "9ea89d2bd9ca3dc91138fde6c964e5f0e5058520d2ac2b9ff21c909cfc495736"
+        },
+        "debs/libpython3.9-stdlib_3.9.2-1+deb11u7_amd64.deb": {
+          "size": 1684888,
+          "sha256": "649d81cecc72eafea5c997a9fa2146c068e7fe8e046c6ab8ed411297e78c623f"
+        },
+        "debs/librsvg2-2_2.50.3+dfsg-1+deb11u1_amd64.deb": {
+          "size": 2461624,
+          "sha256": "000ecca371e2ad5d045ce9407fa4d190ce5b609bb03e663a69b5888dc751e813"
+        },
+        "debs/librsvg2-common_2.50.3+dfsg-1+deb11u1_amd64.deb": {
+          "size": 31204,
+          "sha256": "4b1af132fa35dd0c2619ee51193d997950d7be3de5eb8894dbbd3d791d5cac7d"
+        },
+        "debs/librsvg2-dev_2.50.3+dfsg-1+deb11u1_amd64.deb": {
+          "size": 58692,
+          "sha256": "b11c11d27de5ff42fc2f26bd1ee13847b05eb1fce4e489c1c084a3826d423fcb"
+        },
+        "debs/libsasl2-dev_2.1.27+dfsg-2.1+deb11u1_amd64.deb": {
+          "size": 280936,
+          "sha256": "c88b720741ff894e1ba1cd2c3e1a565a4de62c590c8a295f54f55d1b303df7e7"
+        },
+        "debs/libselinux1-dev_3.1-3_amd64.deb": {
+          "size": 168436,
+          "sha256": "16b14d7e8ed88b9b07d1b52d84d04ab2fcdfcdc4b8cecc9dd34df06f3ce7d3fb"
+        },
+        "debs/libsepol1-dev_3.1-1+deb11u1_amd64.deb": {
+          "size": 341192,
+          "sha256": "601f9d45b5504951cb538f8c156f62f6187f7f58cce9dfa3b824b360f3783e8a"
+        },
+        "debs/libsepol1_3.1-1+deb11u1_amd64.deb": {
+          "size": 269392,
+          "sha256": "79ae9598ecd5be994e73a99631869fd5618a3e4d6cdaa2544a728ad6fea6ffb6"
+        },
+        "debs/libsm-dev_2%3a1.2.3-1_amd64.deb": {
+          "size": 37956,
+          "sha256": "2ff8641d3217dc1a0f26514f5d8de2009669423a4aa0db46b3df564a8b367026"
+        },
+        "debs/libsm6_2%3a1.2.3-1_amd64.deb": {
+          "size": 35108,
+          "sha256": "22a420890489023346f30fecef14ea900a0788e7bf959ef826aabb83944fccfb"
+        },
+        "debs/libthai-data_0.1.28-3_all.deb": {
+          "size": 170472,
+          "sha256": "64750cb822e54627a25b5a00cde06e233b5dea28571690215f672af97937f01b"
+        },
+        "debs/libthai0_0.1.28-3_amd64.deb": {
+          "size": 54248,
+          "sha256": "446e2b6e8e8a0f5f6c0de0a40c2aa4e1c2cf806efc450c37f5358c7ff1092d6a"
+        },
+        "debs/libtidy-dev_2%3a5.6.0-11_amd64.deb": {
+          "size": 238784,
+          "sha256": "7517a186ec17e33ea90c0e9089be48c592ccf609f5c3da5551b46b978d3c78ca"
+        },
+        "debs/libtidy5deb1_2%3a5.6.0-11_amd64.deb": {
+          "size": 208624,
+          "sha256": "268ca944dba23fe83700aa1c573b93db3fb94a1545eb37ae877fe6e68c973c8b"
+        },
+        "debs/libtiff-dev_4.2.0-1+deb11u8_amd64.deb": {
+          "size": 417128,
+          "sha256": "8aeada72c90f9af46f345a07e528f582271f30ed06c85666e388253cdf5c4275"
+        },
+        "debs/libtiff5_4.2.0-1+deb11u8_amd64.deb": {
+          "size": 291288,
+          "sha256": "1aff44d0c4ee1022da97a82919d451b8d8ec273df4cc0ddcba0a2f2e59a6de71"
+        },
+        "debs/libtiffxx5_4.2.0-1+deb11u8_amd64.deb": {
+          "size": 129548,
+          "sha256": "abc184bfea05c3128d14415b4a5b721b97f2a165ee6ec46c1926fdec20174fff"
+        },
+        "debs/libtinfo6_6.2+20201114-2+deb11u2_amd64.deb": {
+          "size": 341728,
+          "sha256": "96ed58b8fd656521e08549c763cd18da6cff1b7801a3a22f29678701a95d7e7b"
+        },
+        "debs/libuuid1_2.36.1-8+deb11u2_amd64.deb": {
+          "size": 83904,
+          "sha256": "60d982ddfbc6f3cba122b26a887bec00722247e6c657968704daf93d93f5afe3"
+        },
+        "debs/libwebp-dev_0.6.1-2.1+deb11u2_amd64.deb": {
+          "size": 341872,
+          "sha256": "2ef454ef6bf102d4fc073fa11e64e63ff639203bcdfec5807bc73206ca96992a"
+        },
+        "debs/libwebp6_0.6.1-2.1+deb11u2_amd64.deb": {
+          "size": 258888,
+          "sha256": "8abc2b1ca77a458bbbcdeb6af5d85316260977370fa2518d017222b3584d9653"
+        },
+        "debs/libwebpdemux2_0.6.1-2.1+deb11u2_amd64.deb": {
+          "size": 87808,
+          "sha256": "4b14fa664b1bbb4e659c2b8ac44a068baa80474ebca7d830aeed176493d06f74"
+        },
+        "debs/libwebpmux3_0.6.1-2.1+deb11u2_amd64.deb": {
+          "size": 97700,
+          "sha256": "30954583ecba12e8715b7319c6c53f1196855dc1e1de89598fce2d7046306177"
+        },
+        "debs/libwmf-dev_0.2.8.4-17_amd64.deb": {
+          "size": 190180,
+          "sha256": "a96bd0876cc2d6711c826cff1abde4568818f7b8bb4fdde686cfc98816bcb0ca"
+        },
+        "debs/libwmf0.2-7_0.2.8.4-17_amd64.deb": {
+          "size": 165356,
+          "sha256": "338c4d9a9308506f993510e0b26cc36f076160956e4fc0075ed40a24af988b2b"
+        },
+        "debs/libx11-6_2%3a1.7.2-1+deb11u2_amd64.deb": {
+          "size": 771508,
+          "sha256": "2b3b959cb10c07be065eb638a8577fe20f282045aaef76425dbd7310d1244b8c"
+        },
+        "debs/libx11-data_2%3a1.7.2-1+deb11u2_all.deb": {
+          "size": 310852,
+          "sha256": "9db24e1e7ed3cd738b503e7df5c1b9b52b1eadcb55019cd63b1409e578565d29"
+        },
+        "debs/libx11-dev_2%3a1.7.2-1+deb11u2_amd64.deb": {
+          "size": 844860,
+          "sha256": "9fbcda6af06d8db9cd8a48b581570aa8fee862bfc43b6f569a66503ae7d83211"
+        },
+        "debs/libx265-192_3.4-2_amd64.deb": {
+          "size": 1094872,
+          "sha256": "3ebd02002d226aef70e614676774f0c0828d21b22c0743af3b277865e05fcfe7"
+        },
+        "debs/libxau-dev_1%3a1.0.9-1_amd64.deb": {
+          "size": 22912,
+          "sha256": "d1a7f5d484e0879b3b2e8d512894744505e53d078712ce65903fef2ecfd824bb"
+        },
+        "debs/libxau6_1%3a1.0.9-1_amd64.deb": {
+          "size": 19720,
+          "sha256": "679db1c4579ec7c61079adeaae8528adeb2e4bf5465baa6c56233b995d714750"
+        },
+        "debs/libxcb-render0-dev_1.14-3_amd64.deb": {
+          "size": 114116,
+          "sha256": "f3335e206e938c760df5f933e35f370e850050e5c2c9ce0568f190970a6cac41"
+        },
+        "debs/libxcb-render0_1.14-3_amd64.deb": {
+          "size": 110860,
+          "sha256": "3d653df34e5cd35a78a9aff1d90c18ec0200e5574e27bc779315b855bea2ecc0"
+        },
+        "debs/libxcb-shm0-dev_1.14-3_amd64.deb": {
+          "size": 102476,
+          "sha256": "283d20ecde030b6905e7042f427a434a6334556a6475b11422278919f4c0c840"
+        },
+        "debs/libxcb-shm0_1.14-3_amd64.deb": {
+          "size": 101320,
+          "sha256": "0751b48b1c637b5b0cb080159c29b8dd83af8ec771a21c8cc26d180aaab0d351"
+        },
+        "debs/libxcb1-dev_1.14-3_amd64.deb": {
+          "size": 176412,
+          "sha256": "b75544f334c8963b8b7b0e8a88f8a7cde95a714dddbcda076d4beb669a961b58"
+        },
+        "debs/libxcb1_1.14-3_amd64.deb": {
+          "size": 139720,
+          "sha256": "d5e0f047ed766f45eb7473947b70f9e8fddbe45ef22ecfd92ab712c0671a93ac"
+        },
+        "debs/libxdmcp-dev_1%3a1.1.2-3_amd64.deb": {
+          "size": 42158,
+          "sha256": "c6733e5f6463afd261998e408be6eb37f24ce0a64b63bed50a87ddb18ebc1699"
+        },
+        "debs/libxdmcp6_1%3a1.1.2-3_amd64.deb": {
+          "size": 26344,
+          "sha256": "ecb8536f5fb34543b55bb9dc5f5b14c9dbb4150a7bddb3f2287b7cab6e9d25ef"
+        },
+        "debs/libxext-dev_2%3a1.3.3-1.1_amd64.deb": {
+          "size": 106948,
+          "sha256": "0aa17565287ca8a37914e043789ee33c6e1f987acf346dac7175165009c5db7c"
+        },
+        "debs/libxext6_2%3a1.3.3-1.1_amd64.deb": {
+          "size": 52708,
+          "sha256": "dc1ff8a2b60c7dd3c8917ffb9aa65ee6cda52648d9150608683c47319d1c0c8c"
+        },
+        "debs/libxml2-dev_2.9.10+dfsg-6.7+deb11u10_amd64.deb": {
+          "size": 792652,
+          "sha256": "d117d24ebe9742e0df9ee8153197f4e2dc50c626272fd7dec490c2adc58fbb1b"
+        },
+        "debs/libxml2_2.9.10+dfsg-6.7+deb11u10_amd64.deb": {
+          "size": 694696,
+          "sha256": "49cbe78b1d76b75a47824637507d7847c21203a1bf649e183aaace1de9cc836c"
+        },
+        "debs/libxrender-dev_1%3a0.9.10-1_amd64.deb": {
+          "size": 40770,
+          "sha256": "135ed7c8a589e17d21718a91b5a7da48159f33c85e0b337aae9b9f484d3a4954"
+        },
+        "debs/libxrender1_1%3a0.9.10-1_amd64.deb": {
+          "size": 33002,
+          "sha256": "3ea17d07b5aa89012130e2acd92f0fc0ea67314e2f5eab6e33930ef688f48294"
+        },
+        "debs/libxslt1-dev_1.1.34-4+deb11u3_amd64.deb": {
+          "size": 329852,
+          "sha256": "1e30db6fd6e446a1ff07ed0a21344bd90f2a3bb4262ea24414bffbb92d34bfe2"
+        },
+        "debs/libxslt1.1_1.1.34-4+deb11u3_amd64.deb": {
+          "size": 240524,
+          "sha256": "8b206c18dc6d4dd7dc797c13843b17f49bbf8b18284b7fd1a5efc46a247dff75"
+        },
+        "debs/libxt-dev_1%3a1.2.0-1_amd64.deb": {
+          "size": 407240,
+          "sha256": "f96b820b891f89210eae8bc716fc26a9f58b371e8b288262fa6b9c32b5081648"
+        },
+        "debs/libxt6_1%3a1.2.0-1_amd64.deb": {
+          "size": 188808,
+          "sha256": "1b2014704c8fb393aa9797da7c6de248f2bbd89eec8dee07bfecd7f2f85cff4d"
+        },
+        "debs/libzip-dev_1.7.3-1_amd64.deb": {
+          "size": 162596,
+          "sha256": "07f80e277aa1cb4492413ff8cf96512b0ee58a7d922b98f0f965b632a71aeb83"
+        },
+        "debs/libzip4_1.7.3-1_amd64.deb": {
+          "size": 55420,
+          "sha256": "d68fa92aa7a40aa6f2880c54768dcb0b6fba47ad38ba73b9336d8ecd83bb1edb"
+        },
+        "debs/media-types_4.0.0_all.deb": {
+          "size": 30308,
+          "sha256": "f9835dcf3cdbaf163104d4e511c9c4e0f41a56822e147e57f28f749fcbf7d44c"
+        },
+        "debs/python3-distutils_3.9.2-1_all.deb": {
+          "size": 142952,
+          "sha256": "05ec4080e0f05ba6b1c339d89c97f6343919be450b66cf4cfb215f54dcb85e58"
+        },
+        "debs/python3-lib2to3_3.9.2-1_all.deb": {
+          "size": 77772,
+          "sha256": "802c198e5dd0b5af85a6937e426a85d616680785e8d18148fac451281a83a9a9"
+        },
+        "debs/python3-minimal_3.9.2-3_amd64.deb": {
+          "size": 38248,
+          "sha256": "159320ef8a2d740dcc2245c7f0ac0e678b2796354044c90760fe2a4c6ef117b4"
+        },
+        "debs/python3.9-minimal_3.9.2-1+deb11u7_amd64.deb": {
+          "size": 1943748,
+          "sha256": "923ab4e953514541a35700be63006d6fccc36747b409bae9f7c647f53c65023b"
+        },
+        "debs/python3.9_3.9.2-1+deb11u7_amd64.deb": {
+          "size": 468468,
+          "sha256": "0f8d703dff3c7027376eff3c691f1811f4ca302bc07d052b4bada28ea8407fc5"
+        },
+        "debs/python3_3.9.2-3_amd64.deb": {
+          "size": 37880,
+          "sha256": "6d9375916c5c0d670df708bed3e8c033ce4b197a580d536ce39d1170c67a4c95"
+        },
+        "debs/sensible-utils_0.0.14_all.deb": {
+          "size": 14804,
+          "sha256": "b9a447dc4ec8714196b037e20a2209e62cd669f5450222952f259bda4416b71f"
+        },
+        "debs/shared-mime-info_2.0-1_amd64.deb": {
+          "size": 701060,
+          "sha256": "de0a814e186af5a941e1fcd3044da62eb155638fcf9616d6005bcfc6696bbe67"
+        },
+        "debs/ucf_3.0043+deb11u2_all.deb": {
+          "size": 74256,
+          "sha256": "565bfefc94827598d237320136254a9a5d7e5ca595268553742a13561b468f67"
+        },
+        "debs/unzip_6.0-26+deb11u2_amd64.deb": {
+          "size": 171920,
+          "sha256": "7dcbbe58a561113ee4ae71f2361209bda93d418eb9ac17d384cc4b35a9dde2da"
+        },
+        "debs/uuid-dev_2.36.1-8+deb11u2_amd64.deb": {
+          "size": 99424,
+          "sha256": "0191fb22b7b3714c21ab7b1ded5e3f25a0f4851cce51a19c300187ca1e0c8f90"
+        },
+        "debs/x11-common_1%3a7.7+22_all.deb": {
+          "size": 252152,
+          "sha256": "5d1c3287826f60c3a82158b803b9c0489b8aad845ca23a53a982eba3dbb82aa3"
+        },
+        "debs/x11proto-dev_2020.1-1_all.deb": {
+          "size": 593876,
+          "sha256": "d5568d587d9ad2664c34c14b0ac538ccb3c567e126ee5291085a8de704a565f5"
+        },
+        "debs/x11proto-xext-dev_2020.1-1_all.deb": {
+          "size": 3404,
+          "sha256": "61e858b8758b8ff63dfc8206d3b00bfbe3ad36ef133dea41b3c5b73dc427d41b"
+        },
+        "debs/xorg-sgml-doctools_1%3a1.11-1.1_all.deb": {
+          "size": 22064,
+          "sha256": "168345058319094e475a87ace66f5fb6ae802109650ea8434d672117982b5d0a"
+        },
+        "debs/xtrans-dev_1.4.0-1_all.deb": {
+          "size": 98740,
+          "sha256": "9ce1af9464faee0c679348dd11cdf63934c12e734a64e0903692b0cb5af38e06"
+        },
+        "debs/zlib1g-dev_1%3a1.2.11.dfsg-2+deb11u2_amd64.deb": {
+          "size": 191260,
+          "sha256": "f49fc849870c4e64fed2794722841ee950c1788f7fe90b3a091e6a098a46cd33"
+        },
+        "extensions/apcu.tgz": {
+          "size": 94004,
+          "sha256": "ca9c1820810a168786f8048a4c3f8c9e3fd941407ad1553259fb2e30b5f057bf"
+        },
+        "extensions/imagick.tgz": {
+          "size": 364008,
+          "sha256": "3a3587c0a524c17d0dad9673a160b90cd776e836838474e173b549ed864352ee"
+        },
+        "extensions/redis.tgz": {
+          "size": 399284,
+          "sha256": "0d5141f634bd1db6c1ddcda053d25ecf2c4fc1c395430d534fd3f8d51dd7f0b5"
+        }
+      },
+      "base_packages_sha256": "41d93f5034634e956d25a445c6490629ef6e96cd32f0489a91cd85a2825364d4"
+    },
+    "php86": {
+      "base": "php:8.6.0-fpm",
+      "base_id": "sha256:df9ead21fc3a43c80587a5461db3b859b0f6e3effe5da33a22fc762d5d8a4364",
+      "repo_digests": [
+        "php@sha256:df9ead21fc3a43c80587a5461db3b859b0f6e3effe5da33a22fc762d5d8a4364"
+      ],
+      "architecture": "amd64",
+      "php_version": "8.6.0",
+      "packages": [
+        "libpng-dev",
+        "libjpeg-dev",
+        "libfreetype6-dev",
+        "libwebp-dev",
+        "libicu-dev",
+        "libzip-dev",
+        "libpq-dev",
+        "libxml2-dev",
+        "libxslt1-dev",
+        "libgmp-dev",
+        "libbz2-dev",
+        "libldap2-dev",
+        "libsasl2-dev",
+        "libtidy-dev",
+        "libmagickwand-dev",
+        "unzip",
+        "git",
+        "libonig-dev"
+      ],
+      "extension_sources": {
+        "redis": "https://codeload.github.com/phpredis/phpredis/tar.gz/a6ce1e60b3e81ce3b25174aa5aaefd5590dc64fd",
+        "apcu": "https://codeload.github.com/krakjoe/apcu/tar.gz/fb2c942552a3f5dab7f4dea4afb5cf0831222c57",
+        "imagick": "https://codeload.github.com/Imagick/imagick/tar.gz/55ed2e9fda264395636a2e27e51f31673f5566ab"
+      },
+      "files": {
+        "debs/automake_1%3a1.17-4_all.deb": {
+          "size": 861576,
+          "sha256": "8d4b172d4ff8070789c54b48a95585b53e4c65faeb07a2ae52da16cb364df635"
+        },
+        "debs/autotools-dev_20240727.1_all.deb": {
+          "size": 60168,
+          "sha256": "d07d476c1fcd713ed04695f25ac290c3ae2317e6fd974ad6b2168e3be1c795c3"
+        },
+        "debs/fontconfig-config_2.15.0-2.3_amd64.deb": {
+          "size": 318308,
+          "sha256": "0475c00d02660c07a15085051818625331bb502e053242106aaaa1f2ddb41225"
+        },
+        "debs/fontconfig_2.15.0-2.3_amd64.deb": {
+          "size": 463312,
+          "sha256": "09794b188e042c90b4a89fcb5afeb276bc231b74ddf8a3efbbc7dfb6f0eac4cb"
+        },
+        "debs/fonts-dejavu-core_2.37-8_all.deb": {
+          "size": 840460,
+          "sha256": "86635b3d25b3655fc11cb3ecc3af59f0bf19643b02b94f2de48bd10253cdba12"
+        },
+        "debs/fonts-dejavu-mono_2.37-8_all.deb": {
+          "size": 488808,
+          "sha256": "3003e98a5debfdeadc7040a7f715fe9fe6fb67f68deacf6049b54e30f07fc014"
+        },
+        "debs/gir1.2-freedesktop-dev_1.84.0-1_amd64.deb": {
+          "size": 51592,
+          "sha256": "268a900e9ac36b0967024e29148c500f276446660696445466fe7176206f2bd8"
+        },
+        "debs/gir1.2-freedesktop_1.84.0-1_amd64.deb": {
+          "size": 60544,
+          "sha256": "e7f7756ebd3485065a61e1c6bbc756d8f0b4fa16a43730e076145b0f4d3e38a0"
+        },
+        "debs/gir1.2-gdkpixbuf-2.0_2.42.12+dfsg-4+deb13u1_amd64.deb": {
+          "size": 14484,
+          "sha256": "a3d2d45c2c0202b0e80d7a333f8be264bd9244096b1e76e64d265d3e5ed9f9f6"
+        },
+        "debs/gir1.2-glib-2.0-dev_2.84.4-3~deb13u5_amd64.deb": {
+          "size": 918204,
+          "sha256": "3b49adb163111011070d713324c595d854d7b8b367b310ea92d80a5ab71cd663"
+        },
+        "debs/gir1.2-glib-2.0_2.84.4-3~deb13u5_amd64.deb": {
+          "size": 200680,
+          "sha256": "90f674a980f28f0062cf7bf74a77a8dce728aa57d0915eb12c9cf6ea85ed774e"
+        },
+        "debs/gir1.2-harfbuzz-0.0_10.2.0-1+deb13u1_amd64.deb": {
+          "size": 42172,
+          "sha256": "28aeb4063736737cf0fee6c33512a2b394fd38d6254081e341afdea3d1f5784b"
+        },
+        "debs/gir1.2-pango-1.0_1.56.3-1_amd64.deb": {
+          "size": 39084,
+          "sha256": "ca6baf41a343c5f93c3d76226a273dab55793a63ba951b24e4359b394d60aacb"
+        },
+        "debs/gir1.2-rsvg-2.0_2.60.0+dfsg-1+deb13u1_amd64.deb": {
+          "size": 17288,
+          "sha256": "9b0b399fabbbeb710a92c581af94cc31089c7ed1af57597491abebbe6029070f"
+        },
+        "debs/girepository-tools_2.84.4-3~deb13u5_amd64.deb": {
+          "size": 152356,
+          "sha256": "2498e412b01d5d77049829d525b7ff559fd4be269a59cc4a50479337a50d8619"
+        },
+        "debs/git-man_1%3a2.47.3-0+deb13u1_all.deb": {
+          "size": 2204692,
+          "sha256": "b58306b60e1dff920e1e18bc7e1e499f2ef75184190ab3d98657b165969bf7c9"
+        },
+        "debs/git_1%3a2.47.3-0+deb13u1_amd64.deb": {
+          "size": 8861572,
+          "sha256": "3e35662fd5c46add561703e54031a1d8ad9df45811927689f0a51122b13be722"
+        },
+        "debs/icu-devtools_76.1-4_amd64.deb": {
+          "size": 215436,
+          "sha256": "e3ab7c37d90f9defed366f2c6a87d61941b34c7a740ede0553bca02117a98a18"
+        },
+        "debs/imagemagick-7-common_8%3a7.1.1.43+dfsg1-1+deb13u15_all.deb": {
+          "size": 84344,
+          "sha256": "92ce51a2ec6cfa4958ceacb6d5c5a249f61c47a5575a007910197fd1d82b452a"
+        },
+        "debs/libblkid-dev_2.41.5-0+deb13u1_amd64.deb": {
+          "size": 208756,
+          "sha256": "775bc91f7a265d21cdfc6b710813017b2366e5c5bb665cd2e6979af5dd8a03a8"
+        },
+        "debs/libbrotli-dev_1.1.0-2+deb13u1_amd64.deb": {
+          "size": 395536,
+          "sha256": "e2caf8700d5b786049bec7eeadf57dd2d8dc8523084f957e74e2e6dbba166fee"
+        },
+        "debs/libbz2-dev_1.0.8-6_amd64.deb": {
+          "size": 31368,
+          "sha256": "b395471bf69087a18a6baa04d68a9d50497b20f8a2602d9729c7069f820bbe6b"
+        },
+        "debs/libcairo-gobject2_1.18.4-1+b1_amd64.deb": {
+          "size": 130284,
+          "sha256": "4fcd432ebe8f93599bd05426f304e2f70409aad271fc6b4b3a2c6243c99c377c"
+        },
+        "debs/libcairo-script-interpreter2_1.18.4-1+b1_amd64.deb": {
+          "size": 59256,
+          "sha256": "52b45eb6e49c53c0a35ef45555a9457b094482eafef27d27cd777b916a2f06de"
+        },
+        "debs/libcairo2-dev_1.18.4-1+b1_amd64.deb": {
+          "size": 43404,
+          "sha256": "50bb7f5dbe565caf754dc65c5b9de3d63b2458b4388544ea30b328eae5290d8d"
+        },
+        "debs/libcairo2_1.18.4-1+b1_amd64.deb": {
+          "size": 537556,
+          "sha256": "01390b049661e4cc8bd39cef78b41c2587d4035619d3b00d6c7846f43d80bbba"
+        },
+        "debs/libcurl3t64-gnutls_8.14.1-2+deb13u7_amd64.deb": {
+          "size": 384636,
+          "sha256": "9475c591b338b81859ee6d06bf2a9fbb01b52f184c235afa7f6e7f1652136e55"
+        },
+        "debs/libdatrie-dev_0.2.13-3+b1_amd64.deb": {
+          "size": 18420,
+          "sha256": "ddab87e29612672cfb7d44425529e331388224ced3700bffb83e7772cd1a804f"
+        },
+        "debs/libdatrie1_0.2.13-3+b1_amd64.deb": {
+          "size": 38132,
+          "sha256": "339eb88f23d72b8f0b7b1aebcefbab6de600d97b88bc6222dd8aad11d2ca9051"
+        },
+        "debs/libdav1d-dev_1.5.1-1_amd64.deb": {
+          "size": 26648,
+          "sha256": "c5d3cdd44e9ad4680d24c404f7b686759d29e9030d4f5d0deabb8792ec30a8ed"
+        },
+        "debs/libdav1d7_1.5.1-1_amd64.deb": {
+          "size": 558612,
+          "sha256": "8c64de4465a8ae1ca23e1dada1dfc73d7b431540fd5ae18f21430928576d5b05"
+        },
+        "debs/libde265-0_1.1.3-0+deb13u1_amd64.deb": {
+          "size": 201572,
+          "sha256": "747f146e2349f9fed31a9fd76e2a70307f0e5f66e9eb878744476a0c3c0dca0f"
+        },
+        "debs/libdeflate-dev_1.23-2_amd64.deb": {
+          "size": 55880,
+          "sha256": "839ad493dd3b100022bd85970db72de93a1e363182c99cd21c95dbbe5825159b"
+        },
+        "debs/libdeflate0_1.23-2_amd64.deb": {
+          "size": 47344,
+          "sha256": "5fe37fb79d53f5c91da6ba3ac4c1a8453e1f2b1ff0e0ea45189c5338bbfdbf82"
+        },
+        "debs/libdjvulibre-dev_3.5.28-2.2_amd64.deb": {
+          "size": 2430548,
+          "sha256": "3842e68da1b2ef151a619a775e20dc6468de47da40a6bdce1ec454bb2627e1ff"
+        },
+        "debs/libdjvulibre-text_3.5.28-2.2_all.deb": {
+          "size": 52024,
+          "sha256": "c9e5c8c23994e0d7385155d2acd1c1b715dff495583e051491684efa0bf9a719"
+        },
+        "debs/libdjvulibre21_3.5.28-2.2_amd64.deb": {
+          "size": 610336,
+          "sha256": "576f95b4129c6e06d27c83389a9d0025d65cfff79c82f01936eb44d160b7049d"
+        },
+        "debs/libelf1t64_0.192-4_amd64.deb": {
+          "size": 189408,
+          "sha256": "94497b7e17b6f574a0605b380d454e20d3f01a9c63b70c2a2263f679d30053e1"
+        },
+        "debs/liberror-perl_0.17030-1_all.deb": {
+          "size": 26872,
+          "sha256": "06110a972bdc52f6c6d6615dddbe97f836c61d0e36c685ef4107c2eaa81f871f"
+        },
+        "debs/libexif-dev_0.6.25-1+deb13u1_amd64.deb": {
+          "size": 101732,
+          "sha256": "4097a3f38a3ebd65c141ff5ff5e09d5c909a67976c8734251b616fb3fc847777"
+        },
+        "debs/libexif12_0.6.25-1+deb13u1_amd64.deb": {
+          "size": 422668,
+          "sha256": "74ff427590c93278da9125363e60b532b5cfca0eb6d649b75712dc5e2325c1db"
+        },
+        "debs/libexpat1-dev_2.9.0-1~deb13u1_amd64.deb": {
+          "size": 184304,
+          "sha256": "f1fb8aa3165e8c8f20d9e37e1d421fe17eaeb647fcf8fe3305acf3afb315c677"
+        },
+        "debs/libexpat1_2.9.0-1~deb13u1_amd64.deb": {
+          "size": 125744,
+          "sha256": "feff874772cae904ae4d24e917b35664952bec4b4ae9100a4edda5a7fa746832"
+        },
+        "debs/libffi-dev_3.4.8-2_amd64.deb": {
+          "size": 61136,
+          "sha256": "76b2b80193a656733e1408ebec5371334be5fd48eb5f50ab99d6baf6081d0f1b"
+        },
+        "debs/libfftw3-bin_3.3.10-2+b1_amd64.deb": {
+          "size": 51320,
+          "sha256": "bb843bc3e474217aec2a1edd3ff198fbddda9283d0dbad151317ae8a0f7014c4"
+        },
+        "debs/libfftw3-dev_3.3.10-2+b1_amd64.deb": {
+          "size": 2117500,
+          "sha256": "d10188e12812f23727da0df63c8d6d08ea316e29cbb2c39d4acd23e90b0a0ad4"
+        },
+        "debs/libfftw3-double3_3.3.10-2+b1_amd64.deb": {
+          "size": 781356,
+          "sha256": "5808e90242319a7ec7c0d50b40cdb1ebec9d0e695dcde14a4e7f1cd84657dc96"
+        },
+        "debs/libfftw3-long3_3.3.10-2+b1_amd64.deb": {
+          "size": 347216,
+          "sha256": "6e5b5d9ae22922c2841e593217d1dc47134005c4d1005a607ca09f8acbc553e9"
+        },
+        "debs/libfftw3-quad3_3.3.10-2+b1_amd64.deb": {
+          "size": 617820,
+          "sha256": "f6945430bf32250d72c235cb17c04b3ffd4627789844e57125bdf50ecb7e8c2f"
+        },
+        "debs/libfftw3-single3_3.3.10-2+b1_amd64.deb": {
+          "size": 809296,
+          "sha256": "cb1910b561a4c475a8005ae1b604d1f5fd9d22114292f45e258ce4a160300e01"
+        },
+        "debs/libfontconfig-dev_2.15.0-2.3_amd64.deb": {
+          "size": 414252,
+          "sha256": "e7c533d87da316da3b127d136c0d1f0238a936c4b0797cb5ab67ebac3cf7151e"
+        },
+        "debs/libfontconfig1_2.15.0-2.3_amd64.deb": {
+          "size": 391576,
+          "sha256": "7ae91ec59857cc8e375eb2bdd371a4a69daea38f7787d06d474a847867d852b1"
+        },
+        "debs/libfreetype-dev_2.13.3+dfsg-1+deb13u2_amd64.deb": {
+          "size": 622940,
+          "sha256": "7cf36283c8920451fe39435e24675bf4a354340c3fd107155af2bdf449f820df"
+        },
+        "debs/libfreetype6_2.13.3+dfsg-1+deb13u2_amd64.deb": {
+          "size": 452256,
+          "sha256": "b57a449c874f2cc126a48149daa27b8d1a8935fbf1609ccfe28ca1610d00ee29"
+        },
+        "debs/libfribidi-dev_1.0.16-1_amd64.deb": {
+          "size": 65948,
+          "sha256": "a5056c7e5e88afbd63b5350990fb450086df0f3af9c2616c52d8b6bf4cf234a7"
+        },
+        "debs/libfribidi0_1.0.16-1_amd64.deb": {
+          "size": 26484,
+          "sha256": "f8c35ec8606d0843bd3cf020c6cfa39ddfe717ec58ed826b5855ba9927eb0d55"
+        },
+        "debs/libgcrypt20_1.11.0-7+deb13u1_amd64.deb": {
+          "size": 843104,
+          "sha256": "f0eb41f8cb40896e0822e9ab65611e8383c12b721c76c54764f744abb4a8c247"
+        },
+        "debs/libgdk-pixbuf-2.0-0_2.42.12+dfsg-4+deb13u1_amd64.deb": {
+          "size": 141088,
+          "sha256": "94150fb955b2d3a9a5e054e31c5a4b048bad4a479207e86cde46fbc975c838b4"
+        },
+        "debs/libgdk-pixbuf-2.0-dev_2.42.12+dfsg-4+deb13u1_amd64.deb": {
+          "size": 52944,
+          "sha256": "04d228b071691b9c7b0746dab23fa5ccdb3de791b23ced582dbe68d7cf36e16e"
+        },
+        "debs/libgdk-pixbuf2.0-bin_2.42.12+dfsg-4+deb13u1_amd64.deb": {
+          "size": 18868,
+          "sha256": "0665075544696bbc311734d999cc991ee9157b4437297536edee4d311f072ebd"
+        },
+        "debs/libgdk-pixbuf2.0-common_2.42.12+dfsg-4+deb13u1_all.deb": {
+          "size": 311852,
+          "sha256": "9f0c64e33cf5bb3226a5a6ddf630dd76530596e476e6b47a8b27da444ff43a03"
+        },
+        "debs/libgio-2.0-dev-bin_2.84.4-3~deb13u5_amd64.deb": {
+          "size": 168564,
+          "sha256": "d43dddb9b306cb8427bd383e100b8510da8cfa03b5968624f3787bc66a5a95b8"
+        },
+        "debs/libgio-2.0-dev_2.84.4-3~deb13u5_amd64.deb": {
+          "size": 1691796,
+          "sha256": "a9bbd748ddd40a08b336e8d6b1755e698957ac640d081ddc4c330b716c6b89c3"
+        },
+        "debs/libgirepository-2.0-0_2.84.4-3~deb13u5_amd64.deb": {
+          "size": 144928,
+          "sha256": "c87a2d4dac81be719fb3dc2e3a1d78376151d8c5c34071e08c10304b8d1fd3c3"
+        },
+        "debs/libglib2.0-0t64_2.84.4-3~deb13u5_amd64.deb": {
+          "size": 1521120,
+          "sha256": "e2baf92c57d1db1753e5781a61450d9a01e7833c7bd2dfe87776a6811c11ecc2"
+        },
+        "debs/libglib2.0-bin_2.84.4-3~deb13u5_amd64.deb": {
+          "size": 132488,
+          "sha256": "733e0bbb4aaa7846a23a02cc3f6af71b41cdfcc833538aae0c35eb2c1160c15a"
+        },
+        "debs/libglib2.0-data_2.84.4-3~deb13u5_all.deb": {
+          "size": 1286548,
+          "sha256": "11c671d0a21dd99215bc62fc0219a1fcbb1482f36329ab6b85732e09ddff9e1c"
+        },
+        "debs/libglib2.0-dev-bin_2.84.4-3~deb13u5_amd64.deb": {
+          "size": 56944,
+          "sha256": "d35ef75a4b04ea10081d484e025b0a4fecd0232ffc0e76403bcd249b3b47e643"
+        },
+        "debs/libglib2.0-dev_2.84.4-3~deb13u5_amd64.deb": {
+          "size": 57744,
+          "sha256": "ad98b1a769da55a8007ea9953306b0deb6092205d4fac8d915e2bd83d4ecc8a5"
+        },
+        "debs/libgmp-dev_2%3a6.3.0+dfsg-3_amd64.deb": {
+          "size": 642124,
+          "sha256": "68f392cc03f896ecc3764eb4844d2a898ff016f47dda160465f152f811152b81"
+        },
+        "debs/libgmpxx4ldbl_2%3a6.3.0+dfsg-3_amd64.deb": {
+          "size": 329016,
+          "sha256": "344c4cc65d955ac1b0f0a390d8bf5ad288fb1fda9e9f31f86d43ea6098eae603"
+        },
+        "debs/libgpg-error0_1.51-4_amd64.deb": {
+          "size": 82108,
+          "sha256": "22b95570fd41c113ef6f5651563b4d748292844baab1278a46eb940c1dec2322"
+        },
+        "debs/libgraphite2-3_1.3.14-2+deb13u1_amd64.deb": {
+          "size": 75172,
+          "sha256": "1769ba3ed3c1fc75b7fbe02678e32aa24391205813eceef4e1e3500015d12ee3"
+        },
+        "debs/libgraphite2-dev_1.3.14-2+deb13u1_amd64.deb": {
+          "size": 20140,
+          "sha256": "95285830ac3b4d672cdf05651de1c47884ca135a7601a365b9e5060ed18dee26"
+        },
+        "debs/libharfbuzz-cairo0_10.2.0-1+deb13u1_amd64.deb": {
+          "size": 45604,
+          "sha256": "66d557fdbf6adc51d24604cbf06faf1e5e6ec0db8ac17b0411e9a554e49a37cb"
+        },
+        "debs/libharfbuzz-dev_10.2.0-1+deb13u1_amd64.deb": {
+          "size": 145172,
+          "sha256": "2588a9535b4b08193418d076605ca0878545e5b06a1a86a1f952f88f33ce79f9"
+        },
+        "debs/libharfbuzz-gobject0_10.2.0-1+deb13u1_amd64.deb": {
+          "size": 32916,
+          "sha256": "17ce468cf0fa04734bf6fce4c80f9d77565c25e8b9f10aab9532892bb07e7845"
+        },
+        "debs/libharfbuzz-icu0_10.2.0-1+deb13u1_amd64.deb": {
+          "size": 15452,
+          "sha256": "0b45d951629e98673c0da73b2bcd0886a467d833bb3b7499892a168f247165d2"
+        },
+        "debs/libharfbuzz-subset0_10.2.0-1+deb13u1_amd64.deb": {
+          "size": 559548,
+          "sha256": "2d0de8588408af221927b372c3c8d439d638a0a8abb549660ed5813ab529e6bc"
+        },
+        "debs/libharfbuzz0b_10.2.0-1+deb13u1_amd64.deb": {
+          "size": 478952,
+          "sha256": "932165b933e5eb633293afe984a983ebe89cb27c923ce7208626f1da6c0c7941"
+        },
+        "debs/libheif-plugin-dav1d_1.23.7-2~deb13u1_amd64.deb": {
+          "size": 24172,
+          "sha256": "3e1f7e842d7347c57aa67b443e5c09868bb6ddae7ad93b95ddd1cff926c04ce0"
+        },
+        "debs/libheif-plugin-libde265_1.23.7-2~deb13u1_amd64.deb": {
+          "size": 21820,
+          "sha256": "1866d9f4411fb13f273dec2b962e955a38019cf223196e3579d90f987dca9526"
+        },
+        "debs/libheif1_1.23.7-2~deb13u1_amd64.deb": {
+          "size": 845512,
+          "sha256": "1a47ecc0d8dd5e2307d070fb03cac5a65fdb1de8b42bf034b8923282adab68bb"
+        },
+        "debs/libice-dev_2%3a1.1.1-1_amd64.deb": {
+          "size": 73772,
+          "sha256": "cd4dceeb1afbb75c00df04be44ff117da8861a4c8e6ab45126baf3a78ebf1a24"
+        },
+        "debs/libice6_2%3a1.1.1-1_amd64.deb": {
+          "size": 65376,
+          "sha256": "38185997162793b5dfb768644badc57852879784a2f9d83c6c4e47efa5e36698"
+        },
+        "debs/libicu-dev_76.1-4_amd64.deb": {
+          "size": 10780064,
+          "sha256": "856ea1b86a008d71d3ffaf6a4a465ff38edf3a257ebab3f0222ce05fe94a5c1a"
+        },
+        "debs/libicu76_76.1-4_amd64.deb": {
+          "size": 9722072,
+          "sha256": "c1bf762996de9ecba9b9d871e4928a8090f023a3e9e7fa3240b3d90f892a01dc"
+        },
+        "debs/libimath-3-1-29t64_3.1.12-1+b3_amd64.deb": {
+          "size": 45468,
+          "sha256": "f3a55554486424edc3021332ac8c833b99152b75c24578236baebb47e43a510f"
+        },
+        "debs/libimath-dev_3.1.12-1+b3_amd64.deb": {
+          "size": 121872,
+          "sha256": "586350a1b47f754a63132f5aadd426d8d2cc49f00fa873a268fa84041bca0616"
+        },
+        "debs/libjbig-dev_2.1-6.1+b2_amd64.deb": {
+          "size": 31380,
+          "sha256": "058620479f5c2d6cab7f052264c42a6f6bd3f6806fc0bad37aa757738955861a"
+        },
+        "debs/libjbig0_2.1-6.1+b2_amd64.deb": {
+          "size": 32116,
+          "sha256": "95cbc44561651e1b3385454df08e8f2efe84498f6963a85259be2cc2fe798709"
+        },
+        "debs/libjpeg-dev_1%3a2.1.5-4_amd64.deb": {
+          "size": 72204,
+          "sha256": "405e38b18e38a3904337c643b87e908ea743cb7348f13ba827dba55489f2cb38"
+        },
+        "debs/libjpeg62-turbo-dev_1%3a2.1.5-4_amd64.deb": {
+          "size": 291604,
+          "sha256": "e687e3c8b24a3aa74974928b8e0b07f6df2442187492d85cbcea7dacd91e3aba"
+        },
+        "debs/libjpeg62-turbo_1%3a2.1.5-4_amd64.deb": {
+          "size": 168152,
+          "sha256": "5504299ad0e3c0a9ca9f962a68a650a040db52f9f416a109e74df48d55601d3f"
+        },
+        "debs/liblcms2-2_2.16-2+deb13u2_amd64.deb": {
+          "size": 160264,
+          "sha256": "32e53c2002ccea8c60c02779bea0ba49ac132fef702988a30d64af79b6617806"
+        },
+        "debs/liblcms2-dev_2.16-2+deb13u2_amd64.deb": {
+          "size": 2188564,
+          "sha256": "60400203da584beb4806792cd8b981becba2185a8f8dc62c423ab40b9a029ee2"
+        },
+        "debs/libldap-dev_2.6.10+dfsg-1_amd64.deb": {
+          "size": 311848,
+          "sha256": "f8543c82b923b0e137a0843e57d6fb96e3b9ca3f2e98fdb6d65e8b6d9c20e592"
+        },
+        "debs/libldap2-dev_2.6.10+dfsg-1_all.deb": {
+          "size": 28444,
+          "sha256": "8c01fd503ed8d79c3ee25e243e18797f20b5c18336f03814dab625f820a192a7"
+        },
+        "debs/liblerc-dev_4.0.0+ds-5_amd64.deb": {
+          "size": 183412,
+          "sha256": "101ee2049de8e3931242bc4230da28053acc9c82d6f397b8fda11bcb957929ab"
+        },
+        "debs/liblerc4_4.0.0+ds-5_amd64.deb": {
+          "size": 182976,
+          "sha256": "2e0c13c0ddbde12968c2c713c2e0474a5b78e90d5216031256a725e8c76aa31c"
+        },
+        "debs/liblqr-1-0-dev_0.4.2-2.1+b2_amd64.deb": {
+          "size": 71636,
+          "sha256": "ac8afc920ef7ad5267d826554ff73a7c025a694dd676e31f8c41e2511e8507c7"
+        },
+        "debs/liblqr-1-0_0.4.2-2.1+b2_amd64.deb": {
+          "size": 29512,
+          "sha256": "878d14ca666dfc4690636b944f329a9c483f38ddb823381cdc34c0786fde193a"
+        },
+        "debs/libltdl-dev_2.5.4-4_amd64.deb": {
+          "size": 167636,
+          "sha256": "0f225ed11c06958274e2ff0ea27f283f23aa6cd6a03df04499b467f68fedfed4"
+        },
+        "debs/libltdl7_2.5.4-4_amd64.deb": {
+          "size": 415648,
+          "sha256": "ab38167fc5aba8d133309fa98ca0a8b4e8b3c31588214ea70803a2bf3c6aa5ba"
+        },
+        "debs/liblzma-dev_5.8.1-1+deb13u2_amd64.deb": {
+          "size": 348376,
+          "sha256": "7b5104b0418b2e958447f74c135841aefda555293ac7f7494cfc7a16b7180816"
+        },
+        "debs/liblzo2-2_2.10-3+b1_amd64.deb": {
+          "size": 55100,
+          "sha256": "f3032201fe2928a87e13f05ce256ff3ac2a7860c7e594dc51ae6d7348a4466ce"
+        },
+        "debs/libmagickcore-7-arch-config_8%3a7.1.1.43+dfsg1-1+deb13u15_amd64.deb": {
+          "size": 44560,
+          "sha256": "9594977c5623be75168ed81f8e179f8dfa5cf005a27ec75377d62c0b10cedde4"
+        },
+        "debs/libmagickcore-7-headers_8%3a7.1.1.43+dfsg1-1+deb13u15_all.deb": {
+          "size": 50396,
+          "sha256": "4968f0d8159f2f8e22b32ef983b4125fd6916b76983adc4d69fa739ff98d6226"
+        },
+        "debs/libmagickcore-7.q16-10-extra_8%3a7.1.1.43+dfsg1-1+deb13u15_amd64.deb": {
+          "size": 90524,
+          "sha256": "99cdf72d3239d07aceb99b97c1d947c5bde7fa3b27334d8fa10d0bef3d4ded09"
+        },
+        "debs/libmagickcore-7.q16-10_8%3a7.1.1.43+dfsg1-1+deb13u15_amd64.deb": {
+          "size": 1876636,
+          "sha256": "ac358964576e9344ce4b5570413a20b524714d7ce32bf93dd51cfbdd497f4bb3"
+        },
+        "debs/libmagickcore-7.q16-dev_8%3a7.1.1.43+dfsg1-1+deb13u15_amd64.deb": {
+          "size": 1136088,
+          "sha256": "81c97213d8e2d9b30def8c95b934ef8a1c91e0e03c962157bc2177e29ff7fe1b"
+        },
+        "debs/libmagickwand-7-headers_8%3a7.1.1.43+dfsg1-1+deb13u15_all.deb": {
+          "size": 9864,
+          "sha256": "8e1a479fb8b8638fb486c88d78c5ae8c26ce91cb90839d318c4705327e030446"
+        },
+        "debs/libmagickwand-7.q16-10_8%3a7.1.1.43+dfsg1-1+deb13u15_amd64.deb": {
+          "size": 360988,
+          "sha256": "f79e7e0785a541065088a95cc9180a0df26b01da86461cbc973a8a05bff0f964"
+        },
+        "debs/libmagickwand-7.q16-dev_8%3a7.1.1.43+dfsg1-1+deb13u15_amd64.deb": {
+          "size": 370096,
+          "sha256": "1fb666adcee530849d90cda2c04faf01c267810ae4d3e731623207345b259796"
+        },
+        "debs/libmagickwand-dev_8%3a7.1.1.43+dfsg1-1+deb13u15_all.deb": {
+          "size": 1148,
+          "sha256": "da37149309f1084b5d6b20d89601e1555e7ea39d9263188fcde76d174a529a1a"
+        },
+        "debs/libmount-dev_2.41.5-0+deb13u1_amd64.deb": {
+          "size": 30740,
+          "sha256": "2bef03b918e927648c6552143e17e82aa7ed2a4ce180fabd07a7d1cac7ff8686"
+        },
+        "debs/libncursesw6_6.5+20250216-2_amd64.deb": {
+          "size": 135484,
+          "sha256": "47baa2e11579583654583a066b69bd5a5d2f22423081f707ed6c0c3ba6d538b7"
+        },
+        "debs/libngtcp2-16_1.11.0-1+deb13u1_amd64.deb": {
+          "size": 131904,
+          "sha256": "627eec81ebbd48c4e6091f5cd9dc5070b792b7075000eed60ab08c7daa961caf"
+        },
+        "debs/libngtcp2-crypto-gnutls8_1.11.0-1+deb13u1_amd64.deb": {
+          "size": 29524,
+          "sha256": "2a7f109c0c4db6a800e4661c5e5e34e1f1f83c8162482276183d1ada9da7c96c"
+        },
+        "debs/libonig-dev_6.9.9-1+b1_amd64.deb": {
+          "size": 95460,
+          "sha256": "9de4db42b127549151a6d224544dec34465397bde166c687707e653ffbcdbc4d"
+        },
+        "debs/libonig5_6.9.9-1+b1_amd64.deb": {
+          "size": 189396,
+          "sha256": "3abee130696244050500bcc7870e3b4cb82ddd87149ece3fd55010c3d4e1d18c"
+        },
+        "debs/libopenexr-3-1-30_3.2.12-1~deb13u2_amd64.deb": {
+          "size": 1002804,
+          "sha256": "b0bc4b7a993bf91c94b7e552d1fa3f9b891b98d7d7af3a5b1123f1d2017cb32c"
+        },
+        "debs/libopenexr-dev_3.2.12-1~deb13u2_amd64.deb": {
+          "size": 238176,
+          "sha256": "691a6edc138548ddfef2e0e02f56e84dc5237c3353f17d8fce96b61b91f753b6"
+        },
+        "debs/libopenjp2-7-dev_2.5.3-2.1~deb13u2_amd64.deb": {
+          "size": 239832,
+          "sha256": "73eb8484317d7dbd4278f02c85b5ea37ba9cad3fda12e905307f2b92c6a52877"
+        },
+        "debs/libopenjp2-7_2.5.3-2.1~deb13u2_amd64.deb": {
+          "size": 204616,
+          "sha256": "7ddf6360e8845853ba3c9cfaefc2ad6b92b2627eb8564a257f5f2a4c857f8748"
+        },
+        "debs/libpango-1.0-0_1.56.3-1_amd64.deb": {
+          "size": 226324,
+          "sha256": "4fa38472696d2ddb10bfc9a4692a9446e8478fdb1f48c769a609fc9fec3adfc5"
+        },
+        "debs/libpango1.0-dev_1.56.3-1_amd64.deb": {
+          "size": 155520,
+          "sha256": "adc7b3e1629c2393ee8066bab52dad32aa99156790aa5fc984b5e364f4244ecc"
+        },
+        "debs/libpangocairo-1.0-0_1.56.3-1_amd64.deb": {
+          "size": 35748,
+          "sha256": "6994729c5b7a9649661ec078cf039991f22eff44600543aa917894f83c89cd05"
+        },
+        "debs/libpangoft2-1.0-0_1.56.3-1_amd64.deb": {
+          "size": 55568,
+          "sha256": "b506cf66f78ddf542ddb4bb4a68b3d748d41caa6e190e4480430a6630c1e5105"
+        },
+        "debs/libpangoxft-1.0-0_1.56.3-1_amd64.deb": {
+          "size": 27560,
+          "sha256": "ef26d9fb780d39489a10dcec2da9b51ca4cceb2ee58cccd694a1dd36e7d403ef"
+        },
+        "debs/libpcre2-16-0_10.46-1~deb13u3_amd64.deb": {
+          "size": 281748,
+          "sha256": "e25b12fcd1f62185962a81499388fb9c25a7614b9513b6017489275bc7011a51"
+        },
+        "debs/libpcre2-32-0_10.46-1~deb13u3_amd64.deb": {
+          "size": 268704,
+          "sha256": "d6095c7eebb3e783243ec9784b9b6774434aa5c16aca8f179483215fadb4313c"
+        },
+        "debs/libpcre2-dev_10.46-1~deb13u3_amd64.deb": {
+          "size": 851360,
+          "sha256": "6740621a0062e4b4cdeaa12a51f03ed0a3de0a04b949c8fa6a92c5f4c3c6b127"
+        },
+        "debs/libpcre2-posix3_10.46-1~deb13u3_amd64.deb": {
+          "size": 64104,
+          "sha256": "4a7f75f6f3b7e67a9a7f1dcdfca6377db6564057bac2a225cbd0583fe878f7df"
+        },
+        "debs/libpixman-1-0_0.44.0-3_amd64.deb": {
+          "size": 247888,
+          "sha256": "3862c87596f6b4b60fc916395fd69aa10af28a875a8e5c081a8cf30ddd120bd6"
+        },
+        "debs/libpixman-1-dev_0.44.0-3_amd64.deb": {
+          "size": 11380,
+          "sha256": "091478a78864d25257788473a36b9545ae2e0bc3f621bad3c229090b54b67e1e"
+        },
+        "debs/libpng-dev_1.6.48-1+deb13u6_amd64.deb": {
+          "size": 367276,
+          "sha256": "c340b3a68d3e494290db3952293cbb64f01a8ea1ac75ae0ac6980a3418782415"
+        },
+        "debs/libpng16-16t64_1.6.48-1+deb13u6_amd64.deb": {
+          "size": 283368,
+          "sha256": "0f8034d1c2547760430c81e8d87e5d6acd533a3493c80cf76dbecd0343b6773c"
+        },
+        "debs/libpq-dev_17.12-0+deb13u1_amd64.deb": {
+          "size": 159416,
+          "sha256": "1b85e44447cb99c8de59995be228d6f3763ca3200c1234caba72f1f74b86acf6"
+        },
+        "debs/libpq5_17.12-0+deb13u1_amd64.deb": {
+          "size": 235572,
+          "sha256": "b93ae6e06672919c28eb018e7e13af34f1a94fc357f21e28488d339faf53ec98"
+        },
+        "debs/libpython3-stdlib_3.13.5-1_amd64.deb": {
+          "size": 10180,
+          "sha256": "7e142ed64a81ccdd39714f213467bd365736ef341adb2be11be981f638b9175f"
+        },
+        "debs/libpython3.13-minimal_3.13.5-2+deb13u5_amd64.deb": {
+          "size": 863168,
+          "sha256": "a4aa6a9a8c77f87bfe545e1d14ec42c001d189ace90e3aa75deec882b39dee49"
+        },
+        "debs/libpython3.13-stdlib_3.13.5-2+deb13u5_amd64.deb": {
+          "size": 1958624,
+          "sha256": "db161322a3481d2c0c3b9a3b9a03c3ab0e2b1718f54b88755fb4a3f939165b84"
+        },
+        "debs/libraw23t64_0.21.4-2+deb13u1_amd64.deb": {
+          "size": 390848,
+          "sha256": "60ee4b595c2304531ff280f9c6f2d4a4371fa23878ba9504d0a15d3271307961"
+        },
+        "debs/librsvg2-2_2.60.0+dfsg-1+deb13u1_amd64.deb": {
+          "size": 1794824,
+          "sha256": "5f68f720eccefebda3855a30007cab9d7662042ccbc01c126aa5f697ae6e5791"
+        },
+        "debs/librsvg2-common_2.60.0+dfsg-1+deb13u1_amd64.deb": {
+          "size": 154452,
+          "sha256": "b653edb698c94157e7f3ace314751ac0709f82e8c2d9229e3b402d134e97c624"
+        },
+        "debs/librsvg2-dev_2.60.0+dfsg-1+deb13u1_amd64.deb": {
+          "size": 39996,
+          "sha256": "955cd3c91377b2e4b368b1fe0ba013aff4b308ca329d15b1ed9ad973725b515d"
+        },
+        "debs/libsasl2-dev_2.1.28+dfsg1-9_amd64.deb": {
+          "size": 233820,
+          "sha256": "ffb10079c52733a6073f1e0f5df88f19ca8e89dd959edee725515b0075391851"
+        },
+        "debs/libselinux1-dev_3.8.1-1_amd64.deb": {
+          "size": 169104,
+          "sha256": "0107595c65dd5cfe7ce3643d400e7b2be2c2528bcd110ad5af8605711a858921"
+        },
+        "debs/libsepol-dev_3.8.1-1_amd64.deb": {
+          "size": 372908,
+          "sha256": "c085881d0546f6d539909f5710d7a3243aeb24338f6dc455b0ef6199f45bd753"
+        },
+        "debs/libsharpyuv-dev_1.5.0-0.1_amd64.deb": {
+          "size": 119744,
+          "sha256": "4462f1e4e746e6117296d077c121d18977e719443e169f0547bb4bed203fe0d3"
+        },
+        "debs/libsharpyuv0_1.5.0-0.1_amd64.deb": {
+          "size": 115612,
+          "sha256": "51934833d909588f7761fd84362114e90d8d2d38af57edf5df5c4a705e037547"
+        },
+        "debs/libsm-dev_2%3a1.2.6-1_amd64.deb": {
+          "size": 39704,
+          "sha256": "22c83f0579dac10ff4583c31d0997097cfb4bc3ea8682eb75dafe35ae8251aea"
+        },
+        "debs/libsm6_2%3a1.2.6-1_amd64.deb": {
+          "size": 37264,
+          "sha256": "03038b3002e6f44322554e335d60d8ff87acfcf2e21c904b6866610a9913ee00"
+        },
+        "debs/libssl-dev_3.5.10-1~deb13u1_amd64.deb": {
+          "size": 2982484,
+          "sha256": "52ffcd5422192b8b351012cda12825e64eac316041cae498a3f7ece5687ef557"
+        },
+        "debs/libssl3t64_3.5.10-1~deb13u1_amd64.deb": {
+          "size": 2472404,
+          "sha256": "0637cf06d62cb22ef7b285b2e9b43a2ad6c27efcd6cc477e4b17115ded573031"
+        },
+        "debs/libsysprof-capture-4-dev_48.0-2_amd64.deb": {
+          "size": 49864,
+          "sha256": "3cb76e124187700f5977a0acb914b3f82b2bd28105fce6f1cf2a34497b234af2"
+        },
+        "debs/libthai-data_0.1.29-2_all.deb": {
+          "size": 167504,
+          "sha256": "fd38d40602834d510a29140bd27fd48485105e834f03dccab1c02e2edaa794dd"
+        },
+        "debs/libthai-dev_0.1.29-2+b1_amd64.deb": {
+          "size": 24468,
+          "sha256": "84cae81afcfef851854f9fdaae8c2e0b85fedb2e560be33f0ae63b1187b44c2b"
+        },
+        "debs/libthai0_0.1.29-2+b1_amd64.deb": {
+          "size": 49420,
+          "sha256": "e6364c07aeeffe9a95f267061d9df168e48e9dc9126c3b40e19dc829f67702a7"
+        },
+        "debs/libtidy-dev_2%3a5.8.0-2_amd64.deb": {
+          "size": 261524,
+          "sha256": "317fed4068132cac86ba5dcfa94cc703d58082d48490bbc561186dfea246ec4e"
+        },
+        "debs/libtidy58_2%3a5.8.0-2_amd64.deb": {
+          "size": 222344,
+          "sha256": "1eae58728b9a21670426829ed7321c419ff98bc6d52687f158438580f231bcb9"
+        },
+        "debs/libtiff-dev_4.7.0-3+deb13u3_amd64.deb": {
+          "size": 488456,
+          "sha256": "06b5847f751423fa8dfe1a05dca9bdf1e6deb51fee254c5d2407ed4e32bb0a17"
+        },
+        "debs/libtiff6_4.7.0-3+deb13u3_amd64.deb": {
+          "size": 345492,
+          "sha256": "6bb2038f36817ae1ee6d33df03917b21835dcc2e0f3e3e80a71390e83c171173"
+        },
+        "debs/libtiffxx6_4.7.0-3+deb13u3_amd64.deb": {
+          "size": 164076,
+          "sha256": "64d1fa23128a6658b60150c4894e6a12406e4eb8e1209f6530d10c4ae811c338"
+        },
+        "debs/libwebp-dev_1.5.0-0.1_amd64.deb": {
+          "size": 449772,
+          "sha256": "cac680fe731eb850575dbb29ecfc8a5d30faaec5979df939fee5f314dbaa5130"
+        },
+        "debs/libwebp7_1.5.0-0.1_amd64.deb": {
+          "size": 317856,
+          "sha256": "c749744b04abdd1426b0c7718e516362c03a557c5151662092d6d4f2cef6e7c1"
+        },
+        "debs/libwebpdecoder3_1.5.0-0.1_amd64.deb": {
+          "size": 207560,
+          "sha256": "0f2fa9009be0856dc32297637b404b2733d209a13bf743c54a11c8b942f9fa0b"
+        },
+        "debs/libwebpdemux2_1.5.0-0.1_amd64.deb": {
+          "size": 113392,
+          "sha256": "b6e4aba184b2c3f7ce88b3e49557fe0c38c909df54528ebe5e167ad651f0f593"
+        },
+        "debs/libwebpmux3_1.5.0-0.1_amd64.deb": {
+          "size": 126140,
+          "sha256": "8bc86d509406ad496b6414c7068b3dadc0f8c502027973cbf1765c7bb54fabdf"
+        },
+        "debs/libwmf-0.2-7_0.2.13-1.1+b3_amd64.deb": {
+          "size": 118776,
+          "sha256": "0dbb59ca974b46400ed65b7ab116f9f14e7e4b74952e26782ec214987a2fd1e9"
+        },
+        "debs/libwmf-dev_0.2.13-1.1+b3_amd64.deb": {
+          "size": 207660,
+          "sha256": "e4a627ab5b1adfc870c4696b680975f6f9386ca15a48064f06fc68892426ccfb"
+        },
+        "debs/libwmflite-0.2-7_0.2.13-1.1+b3_amd64.deb": {
+          "size": 75600,
+          "sha256": "9a65aa8dc490e1cdd5fb704c3034b0128c0f991bebd9bd8c172e829c3f7b6586"
+        },
+        "debs/libx11-6_2%3a1.8.12-1_amd64.deb": {
+          "size": 815292,
+          "sha256": "b5a3fd3bf8c8fd0364bfb9bea00dcba7fc301229bd02dded084632d31f5b0fb3"
+        },
+        "debs/libx11-data_2%3a1.8.12-1_all.deb": {
+          "size": 343072,
+          "sha256": "c54f87069888f80ba4da586da6147d74c7598ccdd8b90906dbc4271fa414c738"
+        },
+        "debs/libx11-dev_2%3a1.8.12-1_amd64.deb": {
+          "size": 894476,
+          "sha256": "530de60c9c6dadd997ae7d74eca2a41b25e849373a5ad5dcdb619aa05713d6e0"
+        },
+        "debs/libxau-dev_1%3a1.0.11-1_amd64.deb": {
+          "size": 23580,
+          "sha256": "1e29410af794a3d3790aab9fa0c1b0ec9324697502e982fce4dcdd4610ce3e8a"
+        },
+        "debs/libxau6_1%3a1.0.11-1_amd64.deb": {
+          "size": 20392,
+          "sha256": "689a9f0e0ba3e2c65431f864871e303ee904de69dd28abfc462663fae030227f"
+        },
+        "debs/libxcb-render0-dev_1.17.0-2+b1_amd64.deb": {
+          "size": 118472,
+          "sha256": "cf76ecebf0dc0adc5f24bcd024e6eda69afe0c89fd38953c5ad363416fe03add"
+        },
+        "debs/libxcb-render0_1.17.0-2+b1_amd64.deb": {
+          "size": 115100,
+          "sha256": "7f6e36978e0f70a590fbad4042a692c70b50ca7cbcdc53fa7e9d9ab87933acc6"
+        },
+        "debs/libxcb-shm0-dev_1.17.0-2+b1_amd64.deb": {
+          "size": 107808,
+          "sha256": "f8f9d2817695fdc74e3a2582c0c2d7d571e44f379ac30926438fae6b9760736d"
+        },
+        "debs/libxcb-shm0_1.17.0-2+b1_amd64.deb": {
+          "size": 105284,
+          "sha256": "d1777a813f484e89f3dcaadd1d5f2b1a13e9313b6bf70eded16d8ce743208fef"
+        },
+        "debs/libxcb1-dev_1.17.0-2+b1_amd64.deb": {
+          "size": 181152,
+          "sha256": "669949f8d5dff76616630d839b9047b76af553c62c376458094bd759f8fdb903"
+        },
+        "debs/libxcb1_1.17.0-2+b1_amd64.deb": {
+          "size": 144340,
+          "sha256": "5c222a72d11b866447da31693254f738430726e3e065a384e82687b2fd2f978b"
+        },
+        "debs/libxdmcp-dev_1%3a1.1.5-1_amd64.deb": {
+          "size": 44336,
+          "sha256": "bc845297d20cf63388c6b248d9ee169a3890347cb1c29bcd9f771684bf17b528"
+        },
+        "debs/libxdmcp6_1%3a1.1.5-1_amd64.deb": {
+          "size": 27756,
+          "sha256": "0740dc760916b2008b45417a42a8fd7dd5de370fb57d31373f15034cda8acf0b"
+        },
+        "debs/libxext-dev_2%3a1.3.4-1+b3_amd64.deb": {
+          "size": 104436,
+          "sha256": "e6bd898976d762a6955ec465870e7f12a3b149f4c5b231b0687e293ed5726532"
+        },
+        "debs/libxext6_2%3a1.3.4-1+b3_amd64.deb": {
+          "size": 50448,
+          "sha256": "fc618ec40465e5ce48622606299cb47833efc3fb235ba15543b81f850722f443"
+        },
+        "debs/libxft-dev_2.3.6-1+b4_amd64.deb": {
+          "size": 73168,
+          "sha256": "98bdb10d271fa005b4f4b75721b1c57800353811157af036aed3e4501494ba66"
+        },
+        "debs/libxft2_2.3.6-1+b4_amd64.deb": {
+          "size": 54516,
+          "sha256": "0226da7b9186ab7a9f78efcbbefa7ce3b3b398745e1909e124a3d58471fa0edc"
+        },
+        "debs/libxml2-dev_2.12.7+dfsg+really2.9.14-2.1+deb13u3_amd64.deb": {
+          "size": 794724,
+          "sha256": "2d1a5825cabb43cf4be6848a4acc4a73c50d9c3740ab0c76e2fed80a3e5c6398"
+        },
+        "debs/libxrender-dev_1%3a0.9.12-1_amd64.deb": {
+          "size": 38956,
+          "sha256": "55121741c44e03cbeb03dabb5721ded1341c987f055d7cae991de7431c9edfa6"
+        },
+        "debs/libxrender1_1%3a0.9.12-1_amd64.deb": {
+          "size": 27896,
+          "sha256": "9d042dfd5e613be1e02e6ddd0c5c4adef19c5eb08f6db838c2eba672c496dca4"
+        },
+        "debs/libxslt1-dev_1.1.35-1.2+deb13u3_amd64.deb": {
+          "size": 345828,
+          "sha256": "fb14d325cef08f0c93078d26b9c1c4588bff16c6d06855722d8f16f8fb46b59b"
+        },
+        "debs/libxslt1.1_1.1.35-1.2+deb13u3_amd64.deb": {
+          "size": 233128,
+          "sha256": "c8e5a745ca3afaa079b01e0c00d80a241101d1ab840407fcd4bb423de3326160"
+        },
+        "debs/libxt-dev_1%3a1.2.1-1.2+b2_amd64.deb": {
+          "size": 407468,
+          "sha256": "fb67298b1a2b1ca2f5d77167deaf8f6e4c3d5a7a1476ae72d2e0a91c5c41a1a4"
+        },
+        "debs/libxt6t64_1%3a1.2.1-1.2+b2_amd64.deb": {
+          "size": 188232,
+          "sha256": "a1f4557c03113681ee24863495adc244cecec95fe3ab7256ce76e87320157300"
+        },
+        "debs/libzip-dev_1.11.3-2_amd64.deb": {
+          "size": 180792,
+          "sha256": "7c56c8e81aa92e4acecbbb6c885f858f594080375cd74fac436098d95670d6c9"
+        },
+        "debs/libzip5_1.11.3-2_amd64.deb": {
+          "size": 62612,
+          "sha256": "efaa26f7a0fd7575427f44cd97d8b72eadd7e0852f0621e29a22685da487c204"
+        },
+        "debs/libzstd-dev_1.5.7+dfsg-1+deb13u1_amd64.deb": {
+          "size": 371500,
+          "sha256": "b3830d44bc032361dd116f119f44bdfb22db138f444b775c85ae365563b5b87e"
+        },
+        "debs/libzstd1_1.5.7+dfsg-1+deb13u1_amd64.deb": {
+          "size": 304140,
+          "sha256": "23a6f8a774d5dceda5f759b4ecdcdd652dfbefbf8271912e6a7ab0ee3250dc75"
+        },
+        "debs/media-types_13.0.0_all.deb": {
+          "size": 29336,
+          "sha256": "0788e4b0b72db1bcf74a19cb24c3511e7770ad0b341f0f30e361701c3072f53e"
+        },
+        "debs/native-architecture_0.2.6_all.deb": {
+          "size": 2264,
+          "sha256": "cb065efb2dd0ad8de45ace298bdb959e4d66478ca8599312bde4fa543d8b7532"
+        },
+        "debs/netbase_6.5_all.deb": {
+          "size": 12436,
+          "sha256": "76bafa92947ebd37b0a6f9ec6570412041f56edebc1c66d323731216d318471e"
+        },
+        "debs/openssl-provider-legacy_3.5.10-1~deb13u1_amd64.deb": {
+          "size": 325656,
+          "sha256": "15c713d20c7a6793d71cd1fc701410d4dd263ca4dd993361387dce1d48bb0bda"
+        },
+        "debs/openssl_3.5.10-1~deb13u1_amd64.deb": {
+          "size": 1524276,
+          "sha256": "e525d011b6f9911b831260b9204e421c0fc1c3bf007b0070d4928ee7f7f4b890"
+        },
+        "debs/pango1.0-tools_1.56.3-1_amd64.deb": {
+          "size": 44284,
+          "sha256": "e98d70a45462063bbcffa5e65a856913d9998a612ec15acd53408e58ebac86ca"
+        },
+        "debs/python3-minimal_3.13.5-1_amd64.deb": {
+          "size": 27248,
+          "sha256": "a5d2371bebf3689f676e3f3bae800371bcc4392a8a51269e23d528249b399615"
+        },
+        "debs/python3-packaging_25.0-1_all.deb": {
+          "size": 56568,
+          "sha256": "d70c8469f6e9c6105e1ebcd3ebdc963f11dadbeddd89d2d1a2a3cb1c97d2ecbc"
+        },
+        "debs/python3.13-minimal_3.13.5-2+deb13u5_amd64.deb": {
+          "size": 2224552,
+          "sha256": "c1fda9e7b1bf15b2fa75a238d8a8710e142fe14c722fc650c5fc614f078c9073"
+        },
+        "debs/python3.13_3.13.5-2+deb13u5_amd64.deb": {
+          "size": 757492,
+          "sha256": "460c1fd72845516ac3ce9d1686916f3ab2e4c86f8a9746e14d26243a47e2b98d"
+        },
+        "debs/python3_3.13.5-1_amd64.deb": {
+          "size": 28244,
+          "sha256": "c1388174dc7140e6c19a6dd39f8a0dcb38a835cd66c65644e0dded43d5223cb0"
+        },
+        "debs/shared-mime-info_2.4-5+b2_amd64.deb": {
+          "size": 759952,
+          "sha256": "d7d061df29326b0ca6b273ac9332168659ff1562659f0a33609657a143dd7881"
+        },
+        "debs/unzip_6.0-29+deb13u1_amd64.deb": {
+          "size": 172916,
+          "sha256": "fc11f8736bdec6fc46a6864f75bce0c8206a790df37dbcab5ddb25b1bf0f58f0"
+        },
+        "debs/uuid-dev_2.41.5-0+deb13u1_amd64.deb": {
+          "size": 49068,
+          "sha256": "cb7d7db20e5d91193c2c6629a3f4aa917e3bc558c72b7f2db7203bcfa9a3ba1b"
+        },
+        "debs/x11-common_1%3a7.7+24+deb13u1_all.deb": {
+          "size": 216864,
+          "sha256": "57a981938506b26dc552f19cafeaa8c04e9b59dc7508509151f8507a9d4e5f24"
+        },
+        "debs/x11proto-dev_2024.1-1_all.deb": {
+          "size": 602628,
+          "sha256": "6a6764500eb8171d3cd6d793c09902974f8ea87bd20c68d9eac5f1eeaf3fc407"
+        },
+        "debs/xorg-sgml-doctools_1%3a1.11-1.1_all.deb": {
+          "size": 22064,
+          "sha256": "168345058319094e475a87ace66f5fb6ae802109650ea8434d672117982b5d0a"
+        },
+        "debs/xtrans-dev_1.4.0-1_all.deb": {
+          "size": 98740,
+          "sha256": "9ce1af9464faee0c679348dd11cdf63934c12e734a64e0903692b0cb5af38e06"
+        },
+        "debs/zipcmp_1.11.3-2_amd64.deb": {
+          "size": 19824,
+          "sha256": "6a87d3d0f539d69abff33b701e7e257890f0a849cf03a8480c9e8729517661e0"
+        },
+        "debs/zipmerge_1.11.3-2_amd64.deb": {
+          "size": 14540,
+          "sha256": "98ad72702a486728edf4d1c396a246d3d1b5d4829e23bd5ff4a43b82a825df9f"
+        },
+        "debs/ziptool_1.11.3-2_amd64.deb": {
+          "size": 22584,
+          "sha256": "6f4a879d8f80b5e096fb5d10d8bd6b2a4ddc279759fa47efb316b393c7506cfb"
+        },
+        "debs/zlib1g-dev_1%3a1.3.dfsg+really1.3.1-1+deb13u1_amd64.deb": {
+          "size": 919568,
+          "sha256": "88ebb839a7a54c97dceb647e2a2bfa2451d6f440801ceef3d56f654022637eb9"
+        },
+        "extensions/apcu.tgz": {
+          "size": 99803,
+          "sha256": "7f9d03dfabaf5961021c529f48a61386b73cd697cbacd410008ec32bc2d038c6"
+        },
+        "extensions/imagick.tgz": {
+          "size": 383268,
+          "sha256": "81a24f34334cb620ea16ed563afdc3b61b60ab321f2d817dd0412a8f20ddedf6"
+        },
+        "extensions/redis.tgz": {
+          "size": 554815,
+          "sha256": "79288312706263ad0744391752fd9a62273d5a73c4e6e6a42ff2819e76363533"
+        }
+      },
+      "base_packages_sha256": "37af31f8b9da8f74fc7db438cb7a62622e64c02ccc25dab02805428ee2cafca1"
+    }
+  }
+}

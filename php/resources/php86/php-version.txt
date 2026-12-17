@@ -1,0 +1,5 @@
+PHP 8.6.0 (cli) (built: Nov 24 2026 04:19:52) (ZTS)
+Copyright © The PHP Group and Contributors
+Built by https://github.com/docker-library/php
+Zend Engine v4.6.0, Copyright © Zend by Perforce
+    with Zend OPcache v8.6.0, Copyright ©, by Zend by Perforce

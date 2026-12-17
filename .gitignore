@@ -3,6 +3,9 @@ mysql/data/
 redis/data/
 logs/
 /app/
+/php/resources/**/*.part
+/php/resources/**/debs/partial/
+/php/resources/**/debs/lock
 
 /html/*
 !/html/demo1.com/

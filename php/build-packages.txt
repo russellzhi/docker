@@ -1,0 +1,17 @@
+libpng-dev
+libjpeg-dev
+libfreetype6-dev
+libwebp-dev
+libicu-dev
+libzip-dev
+libpq-dev
+libxml2-dev
+libxslt1-dev
+libgmp-dev
+libbz2-dev
+libldap2-dev
+libsasl2-dev
+libtidy-dev
+libmagickwand-dev
+unzip
+git

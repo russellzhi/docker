@@ -1,12 +1,14 @@
 FROM php:7.4.33-fpm
 
-COPY install-extensions.sh /usr/local/bin/project-install-extensions
-# Pin the retired security repository to an official snapshot with matching packages.
-RUN sed -i 's|https://security.debian.org/debian-security|https://snapshot.debian.org/archive/debian-security/20260831T000000Z|g' /usr/local/bin/project-install-extensions \
-    && sh /usr/local/bin/project-install-extensions
-
-COPY install-pecl.sh /usr/local/bin/project-install-pecl
-RUN sh /usr/local/bin/project-install-pecl
+COPY resources.lock.json /usr/local/share/php-resources.lock.json
+COPY verify-resources.php /usr/local/bin/project-verify-resources
+COPY install-offline-deps.sh install-extensions.sh install-pecl.sh /usr/local/bin/
+# Use the bundled Dockerfile frontend; do not download an external syntax image.
+# Bind mounts keep the dependency archives out of the final image layers.
+RUN --mount=type=bind,source=resources/php74,target=/opt/resources \
+    sh /usr/local/bin/install-offline-deps.sh /opt/resources \
+    && sh /usr/local/bin/install-extensions.sh \
+    && sh /usr/local/bin/install-pecl.sh /opt/resources
 
 COPY entrypoint.sh /usr/local/bin/project-php-entrypoint
 RUN chmod +x /usr/local/bin/project-php-entrypoint

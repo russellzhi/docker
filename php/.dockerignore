@@ -1,1 +1,4 @@
 **/.DS_Store
+resources/**/debs/partial
+resources/**/debs/lock
+resources/**/*.part

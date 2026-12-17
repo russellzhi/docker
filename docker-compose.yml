@@ -27,6 +27,7 @@ services:
     build:
       context: ./php
       dockerfile: php74/Dockerfile
+      network: none
     # Allow PHP-FPM to collect slow-request stack traces in this local environment.
     cap_add: [SYS_PTRACE]
     healthcheck:
@@ -60,6 +61,7 @@ services:
     build:
       context: ./php
       dockerfile: php86/Dockerfile
+      network: none
     # Allow PHP-FPM to collect slow-request stack traces in this local environment.
     cap_add: [SYS_PTRACE]
     healthcheck:
