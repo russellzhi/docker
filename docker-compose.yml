@@ -142,6 +142,7 @@ services:
     logging: *logging
 
   maintenance:
+    container_name: maintenance
     image: mysql:9.7.4.1
     entrypoint: ["bash", "/maintenance.sh"]
     tmpfs: [/var/lib/mysql]

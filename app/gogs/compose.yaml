@@ -1,5 +1,6 @@
 services:
   gogs:
+    container_name: gogs
     image: gogs/gogs:0.14.4
     restart: unless-stopped
     ports:
