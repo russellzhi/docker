@@ -14,8 +14,8 @@
 
 | 演示站点 | 浏览器地址 | PHP | 代码目录 | 数据表 |
 | --- | --- | --- | --- | --- |
-| demo1 | <http://localhost:8001> | 7.4.33 | `html/demo1.com/` | `demo.demo1` |
-| demo2 | <http://localhost:8002> | 8.6.0 | `html/demo2.com/` | `demo.demo2` |
+| demo1 | <http://localhost:8001> | 7.4.33 | `www/demo1.com/` | `demo.demo1` |
+| demo2 | <http://localhost:8002> | 8.6.0 | `www/demo2.com/` | `demo.demo2` |
 
 演示页实际查询 MySQL，并显示 PHP、Nginx、MySQL、Redis 的运行版本。MySQL 的 `SELECT VERSION()` 可能显示 `9.7.4`，与镜像标签 `9.7.4.1` 的表示方式不同。
 
@@ -29,11 +29,20 @@
 - 当前资源集为 **Linux amd64**。PHP 7.4 使用 Debian 11 Bullseye，PHP 8.6 使用 Debian 13 Trixie；不能混用依赖包或直接用于 ARM64。
 - 新机器首次使用需要访问 Docker Hub。仅为重新建立依赖资源集时，才额外需要 curl、tar 和 Debian / PECL / GitHub 网络访问。
 
+### 一键初始化（推荐）
+
+在项目根目录运行 `bash init.sh`。脚本仅在缺少 `.env` 时复制示例配置，校验离线资源，补齐缺失的基础镜像，构建 PHP，然后启动服务并等待健康检查。再次运行会利用构建缓存，镜像或配置变更时可能重建容器。日常启动见第 3 节。
+
+如需自定义数据库密码，请在**第一次启动前**复制并修改 `.env`。默认启动 6 个服务，包含自动备份和日志轮转的 `maintenance`。Xdebug 默认关闭，Gogs 与 HTTPS 需单独开启，见第 11 至 13 节。
+
+### 手动分步安装
+
 新克隆的项目中，先复制密码配置；已有 `.env` 时保留原文件：
 
 ```sh
 cd ~/docker
-if [ ! -f .env ]; then cp .env.example .env; fi
+if [ ! -f .env ]; then install -m 600 .env.example .env; fi
+mkdir -p backups/mysql
 ```
 
 按需编辑 `.env`，然后依次执行：
@@ -101,6 +110,7 @@ docker compose up -d --no-build --pull never --wait
 - MySQL 使用 `demo` 账号连接数据库，查询 `demo1` 和 `demo2` 两张表。
 - PHP 7.4 和 8.6 分别检查本容器的 PHP-FPM 9000 端口能否连接。
 - Redis 使用配置的密码认证，检查 `PING` 是否返回 `PONG`。
+- `maintenance` 检查最近一次维护循环是否成功。备份失败时查看 `docker compose logs maintenance`。
 - Nginx 没有独立健康检查，`--wait` 只确认容器正在运行。要验证网页能否正常访问，可打开第 1 节的两个演示地址或运行下方的冒烟测试。
 
 如果启动失败，先用 `docker compose ps -a` 查看所有容器状态，再用 `docker compose logs --tail=100 mysql` 查看日志，将 `mysql` 换成异常服务名即可。
@@ -131,9 +141,10 @@ docker compose up -d --no-build --pull never --wait
 | `php/resources/php74/extensions/` | PHP 7.4 的 Redis、APCu、Imagick 源码 |
 | `php/resources/php86/extensions/` | PHP 8.6 对应的三个固定提交源码包 |
 | `php/resources.lock.json` | 基础镜像 ID/摘要、架构、依赖声明、源码地址及各文件 SHA256 |
+| `php/tools/` | Composer PHAR、两个 Xdebug 源码包和独立的 `SHA256SUMS` |
 | `php/build-packages.txt` | 共同的直接系统依赖；PHP 8.6 另加 `libonig-dev` |
 
-依赖包和源码共约 191MB（约 183MiB），当前最大单文件约 10.8MB，按普通 Git 文件提交，不使用 Git LFS。`.gitattributes` 禁止转换这些资源的行尾，避免检出后破坏校验值。
+`php/resources/` 约 191 MB，`php/tools/` 另约 4.4 MB，当前最大单文件约 10.8MB，按普通 Git 文件提交，不使用 Git LFS。`.gitattributes` 禁止转换这些资源的行尾，避免检出后破坏校验值。
 
 项目不保存 Docker 基础镜像或成品镜像归档。MySQL、Redis 的运行数据、日志、密码及额外业务项目也不属于构建资源。
 
@@ -201,8 +212,13 @@ git diff --check
 ```text
 .
 ├── docker-compose.yml
+├── init.sh                     # 一键初始化
+├── backups/mysql/              # 本地数据库备份，Git 忽略
+├── app/gogs/
+│   ├── compose.yaml            # Gogs 独立部署配置，纳入 Git
+│   └── data/                   # 仓库、数据库和密钥，Git 忽略
 ├── .env.example                # 演示密码配置模板
-├── html/
+├── www/
 │   ├── demo1.com/               # PHP 7.4 演示站点
 │   └── demo2.com/               # PHP 8.6 演示站点
 ├── nginx/                      # 主配置与虚拟主机
@@ -210,6 +226,7 @@ git diff --check
 │   ├── php74/                  # PHP 7.4 Dockerfile
 │   ├── php86/                  # PHP 8.6 Dockerfile
 │   ├── resources/              # 随仓库保存的依赖包、源码及基础包清单
+│   ├── tools/                  # Composer、Xdebug 和校验清单
 │   ├── resources.lock.json
 │   ├── common.ini              # 两个版本共用的 PHP 配置
 │   └── fpm-logging.conf
@@ -222,9 +239,11 @@ git diff --check
 └── logs/                       # 映射日志，Git 忽略
 ```
 
-`app/` 可按需自行创建，用于 Gogs 等独立应用，整个目录被 Git 忽略，不会自动加入当前 Compose 或挂载给 PHP/Nginx。
+宿主机的 `www/` 挂载到容器内的 `/var/www/html`。从旧版升级时，如有未纳入 Git 的业务站点，请将它们从原 `html/` 迁移至 `www/`，确认没有同名文件冲突后再启动。执行 `docker compose up -d --wait` 应用新挂载，无需重新构建 PHP 镜像。
 
-`.env`、数据库数据、日志、额外 `html/` 站点和额外 `nginx/conf.d/` 配置均被 Git 忽略；两个 demo 站点及其虚拟主机为例外。业务代码和配置需要自行做好版本管理。克隆仓库不会带回这些被忽略的文件。
+`app/` 用于独立应用，仅 `app/gogs/compose.yaml` 纳入 Git。其他应用和 Gogs 运行数据均被忽略。主项目不会自动启动 Gogs，也不会把 `app/` 挂载给 PHP 或 Nginx。
+
+`.env`、数据库数据、日志、额外 `www/` 站点和额外 `nginx/conf.d/` 配置均被 Git 忽略；两个 demo 站点及其虚拟主机为例外。业务代码和配置需要自行做好版本管理。克隆仓库不会带回这些被忽略的文件。
 
 ## 6. MySQL 与密码配置
 
@@ -246,6 +265,28 @@ REDIS_PASSWORD=redis_local_password
 - 不要通过删除 `mysql/data/` 更新密码、表结构或演示数据。运行数据需要单独备份。
 
 MySQL 健康检查使用 `demo` 账号读取两张演示表；账号、密码或表被删除、修改时，健康检查可能失败，并影响后续 PHP 启动。
+
+### 自动备份与恢复
+
+`maintenance` 复用 MySQL 镜像中的客户端，不启动第二个数据库，也不映射端口。它使用 `MYSQL_ROOT_PASSWORD` 通过内部网络连接 `mysql`，要求该账号允许容器网络连接。现有数据库的密码必须与 `.env` 一致。
+
+- 启动时检查，之后每 5 分钟检查一次。没有最近 24 小时内的备份时，导出全部业务库，包含数据、表结构、触发器、事件和存储过程。停机期间不会运行，启动后补做。
+- 备份使用 InnoDB 单事务快照，尽量避免同时修改表结构。排除 `mysql`、`sys`、`information_schema`、`performance_schema`，不含用户和授权、Redis 或 Gogs 数据。
+- 归档写入 `backups/mysql/db-<UTC时间>.sql.gz`。压缩校验成功后才轮换，默认保留最近 `BACKUP_KEEP=7` 份，手动备份也参与轮换。失败后 60 秒重试。备份未加密，请另存重要副本到其他设备。
+
+```sh
+docker compose exec -T maintenance bash /maintenance.sh backup
+ls -lht backups/mysql/
+docker compose logs --tail=50 maintenance
+```
+
+恢复前先在独立空实例验证。下面的 `mysql-restore` 指自行准备的临时容器，容器内需设置 `MYSQL_ROOT_PASSWORD`。请将路径换成选定的备份文件。**导入会重建同名表，切勿直接对正在使用的业务库试跑。**
+
+```sh
+set -o pipefail
+file=backups/mysql/替换为实际文件名.sql.gz
+gzip -t "$file" && gzip -dc "$file" | docker exec -i mysql-restore sh -c 'MYSQL_PWD="$MYSQL_ROOT_PASSWORD" mysql -uroot'
+```
 
 ## 7. Redis
 
@@ -273,7 +314,7 @@ python3 scripts/check-redis.py
 
 ## 8. 添加 PHP 站点
 
-1. 将代码放入 `html/example.test/`。Nginx 和两个 PHP 容器内的对应路径统一为 `/var/www/html/example.test/`。
+1. 将代码放入 `www/example.test/`。Nginx 和两个 PHP 容器内的对应路径统一为 `/var/www/html/example.test/`。
 2. 在 `nginx/conf.d/` 新建 `example.test.conf`，监听容器 80 端口，使用 `server_name example.test`，将 `fastcgi_pass` 设为 `php74` 或 `php86`。
 3. 在浏览器所在系统的 hosts 文件中增加 `127.0.0.1 example.test`。使用 Windows 浏览器时修改 Windows 的 hosts 文件。
 4. 检查并重载 Nginx：
@@ -318,7 +359,7 @@ server {
 }
 ```
 
-Nginx 只读挂载 `html/`，两个 PHP 容器共用可读写挂载。PHP-FPM 以 `www-data` 运行，只给应用需要写入的目录设置权限，例如 Laravel 的 `storage/`、`bootstrap/cache/`。两个 PHP 服务和站点共享文件目录及运行用户，不提供严格的站点隔离。
+Nginx 只读挂载 `www/`，两个 PHP 容器共用可读写挂载。PHP-FPM 以 `www-data` 运行，只给应用需要写入的目录设置权限，例如 Laravel 的 `storage/`、`bootstrap/cache/`。两个 PHP 服务和站点共享文件目录及运行用户，不提供严格的站点隔离。
 
 ## 9. PHP 扩展与运行参数
 
@@ -335,13 +376,15 @@ Nginx 只读挂载 `html/`，两个 PHP 容器共用可读写挂载。PHP-FPM �
 
 PHP 7.4 使用 Redis 扩展 6.3.0、APCu 5.1.28、Imagick 3.8.1；PHP 8.6 使用锁文件中记录的固定上游提交。这里的 Redis **扩展版本**与 Redis **服务端版本**是两回事。PHP 8.6 的 OPcache 已内置。
 
-已安装 PostgreSQL 驱动，但 Compose 不提供 PostgreSQL 服务。Swoole、MongoDB、Oracle、SQL Server、Xdebug 等业务相关扩展未预装；具体框架和 Composer 依赖仍须支持选择的 PHP 版本。
+已安装 PostgreSQL 驱动，但 Compose 不提供 PostgreSQL 服务。Swoole、MongoDB、Oracle、SQL Server 等业务相关扩展未预装；具体框架和 Composer 依赖仍须支持选择的 PHP 版本。
 
 `php/common.ini` 由两个版本共用：时区 `Asia/Shanghai`，单请求内存 256MB，单文件上传 32MB，POST 请求体 40MB；Nginx 请求体上限同为 40MB。OPcache 每次检查代码时间，便于本地修改。共用的 `php/browscap.ini` 供 `get_browser()` 使用。
 
 PHP 7.4 已停止官方支持，保留用于兼容和过渡。这套配置面向本地开发，发布生产环境前需另行设计权限、网络和运维方案。
 
 ## 10. 日志与常见问题
+
+`maintenance` 每 5 分钟检查 `logs/{nginx,mysql,php74,php86}/*.log`。单文件达到 `LOG_MAX_MB=20` MiB 时复制并截断原文件，再压缩副本。每个日志保留 `LOG_KEEP=5` 份归档。检查间隔内可能超出阈值，复制与截断之间写入的少量日志可能丢失。仅适合本地开发。修改 `.env` 的维护参数后运行 `docker compose up -d --wait maintenance`。
 
 | 路径 | 内容 |
 | --- | --- |
@@ -360,7 +403,7 @@ tail -f logs/php74/error.log logs/php86/error.log
 tail -f logs/mysql/error.log
 ```
 
-Docker 的 json-file 日志限制为每文件 10MB、保留 3 个文件；该限制不作用于 `logs/` 下的映射日志，映射日志需要自行归档。框架自身的日志仍写入框架配置目录。PHP 增加 `SYS_PTRACE` 能力供 FPM 抓取慢请求堆栈，仅用于本地诊断。
+Docker 的 json-file 日志限制为每文件 10MB、保留 3 个文件；该限制不作用于 `logs/` 下的映射日志，映射日志由 `maintenance` 另行轮转。框架自身的日志仍写入框架配置目录。PHP 增加 `SYS_PTRACE` 能力供 FPM 抓取慢请求堆栈，仅用于本地诊断。
 
 | 现象 | 排查方式 |
 | --- | --- |
@@ -372,3 +415,90 @@ Docker 的 json-file 日志限制为每文件 10MB、保留 3 个文件；该限
 | 改密码后仍无法连接 | MySQL 已有账号需执行 ALTER USER；同步 `.env`、应用配置并重新创建受影响的容器 |
 | 域名无法访问、端口站点正常 | 检查访问端 hosts 文件、本机 80 端口映射和 `server_name` |
 | 改了配置但没有生效 | Nginx 需检查后 reload；PHP 配置需重启对应服务；Compose 环境变量需执行 up 重建容器 |
+
+## 11. Composer 与 Xdebug
+
+两个 PHP 镜像都包含 [Composer 2.11.4](https://getcomposer.org/download/2.11.4/composer.phar)。在实际项目目录中运行，建议使用宿主机用户，避免生成 root 所有的文件。
+
+```sh
+docker compose exec php86 composer --version
+# 将 my-project 替换为 www/ 下有 composer.json 的目录
+docker compose exec -u "$(id -u):$(id -g)" -e COMPOSER_HOME=/tmp/composer -w /var/www/html/my-project php86 composer install
+```
+
+Composer 本体随仓库保存。业务项目首次安装第三方依赖仍可能联网。PHP 7.4 项目将命令中的 `php86` 换成 `php74`。
+
+PHP 7.4 使用 [Xdebug 3.1.6](https://xdebug.org/files/xdebug-3.1.6.tgz)。PHP 8.6 使用 [Xdebug 3.6.0alpha2-dev 固定提交](https://github.com/xdebug/xdebug/commit/61a5212380bbd6f4f173ac4b869ba43fc8f5168f)，属于开发版本。升级工具时同步更新 `php/tools/SHA256SUMS` 和对应 Dockerfile，重新构建并测试。`prepare` 和 `verify` 校验工具，不自动下载替换。
+
+### 开启 Xdebug 断点调试
+
+PHP 7.4 和 8.6 共用一个开关，默认关闭。打开项目根目录的 `.env`，添加或修改以下配置。
+
+```ini
+XDEBUG_MODE=debug
+```
+
+保存后，在项目根目录执行以下命令，让两个 PHP 容器读取新配置。无需重新构建镜像。单独执行 `docker compose restart` 不会更新容器环境变量。
+
+```sh
+docker compose up -d --wait php74 php86
+```
+
+在 IDE 中监听 TCP 9003，将容器路径 `/var/www/html` 映射到本地 `www/`，在演示页 `index.php` 设置断点。访问以下任一地址触发调试。
+
+- PHP 7.4 <http://localhost:8001/?XDEBUG_TRIGGER=1>
+- PHP 8.6 <http://localhost:8002/?XDEBUG_TRIGGER=1>
+
+容器主动连接 `host.docker.internal:9003`，无需发布 9003 端口。WSL 下请确认 IDE 在容器可达的地址监听，必要时检查防火墙和宿主机网关。
+
+### 关闭 Xdebug（默认）
+
+调试结束后，将 `.env` 中的开关改回以下值。省略该配置时也默认关闭。
+
+```ini
+XDEBUG_MODE=off
+```
+
+保存后执行以下命令。
+
+```sh
+docker compose up -d --wait php74 php86
+```
+
+### 检查 Xdebug 状态
+
+```sh
+docker compose exec -T php74 php -r 'echo json_encode(xdebug_info("mode")), PHP_EOL;'
+docker compose exec -T php86 php -r 'echo json_encode(xdebug_info("mode")), PHP_EOL;'
+```
+
+输出 `["debug"]` 表示断点调试已开启，`[]` 表示所有 Xdebug 功能已关闭。关闭后扩展仍会加载，因此 `php -m` 中仍能看到 `xdebug`。
+
+## 12. 独立 Gogs（可选）
+
+在项目根目录执行 `bash scripts/gogs.sh`，脚本直接使用仓库中的 `app/gogs/compose.yaml` 启动 Gogs 0.14.4，并通过 curl 检查页面。首次缺少镜像时需要联网。也可以直接执行 `docker compose -f app/gogs/compose.yaml up -d`。
+
+打开 <http://127.0.0.1:3000/> 完成安装。单机使用可选 SQLite3，数据库文件设为 `/data/gogs/gogs.db`，仓库根目录设为 `/data/git/gogs-repositories`，应用 URL 填 `http://127.0.0.1:3000/`，对外 SSH 端口填 `2222`。创建自己的管理员账号。两个端口仅绑定本机。
+
+```sh
+docker compose -f app/gogs/compose.yaml ps
+docker compose -f app/gogs/compose.yaml down
+```
+
+Gogs 独立于主项目启停。请单独备份 `app/gogs/data/`，其中包含 Gogs 运行配置、仓库、SSH 密钥和使用 SQLite 时的数据库。请勿将密码或私钥写入受 Git 跟踪的 `compose.yaml`。
+
+## 13. 本地 HTTPS（可选）
+
+先启动主项目，再执行 `bash scripts/https.sh`。需要 OpenSSL 和 curl。脚本首次生成有效期 365 天的本地自签名证书，启动独立的 Nginx HTTPS 服务并验证两个站点。原有 HTTP 地址继续有效。
+
+- PHP 7.4 使用 <https://localhost:8441/>
+- PHP 8.6 使用 <https://localhost:8442/>
+
+证书和私钥位于 `nginx/certs/`，不提交 Git。脚本不会修改系统信任库，浏览器可能提示证书不受信任。可用以下命令直接验证。证书到期时将原证书和私钥移到安全位置，移除 HTTPS 容器后重新运行脚本。
+
+```sh
+curl --cacert nginx/certs/localhost.crt https://localhost:8442/
+docker compose rm -sf https
+```
+
+使用 `docker compose --profile https down` 可连同主项目一起关闭 HTTPS。下次按需运行 `bash scripts/https.sh`。修改演示站点配置后，运行 `docker compose restart https` 重新生成 TLS 站点配置。

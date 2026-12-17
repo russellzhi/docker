@@ -8,6 +8,10 @@ RUN --mount=type=bind,source=resources/php86,target=/opt/resources \
     && sh /usr/local/bin/install-extensions.sh \
     && sh /usr/local/bin/install-pecl.sh /opt/resources
 
+COPY install-tools.sh /usr/local/bin/
+RUN --mount=type=bind,source=tools,target=/opt/tools \
+    sh /usr/local/bin/install-tools.sh xdebug-61a5212.tgz
+
 COPY entrypoint.sh /usr/local/bin/project-php-entrypoint
 RUN chmod +x /usr/local/bin/project-php-entrypoint
 ENTRYPOINT ["project-php-entrypoint"]

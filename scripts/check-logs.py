@@ -13,7 +13,7 @@ marker = "log-check-" + uuid.uuid4().hex
 def check_site(item):
     site, runtime, version = item
     filename = marker + ".php"
-    path = root / "html" / ("demo%d.com" % site) / filename
+    path = root / "www" / ("demo%d.com" % site) / filename
     try:
         # Exclusive creation avoids overwriting any user file.
         with path.open("x", encoding="utf-8") as handle:

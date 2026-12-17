@@ -1,2 +1,3 @@
 # Preserve checksummed archives and resource metadata byte-for-byte on checkout.
 /php/resources/** -text
+/php/tools/** -text

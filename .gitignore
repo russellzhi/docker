@@ -2,15 +2,21 @@
 mysql/data/
 redis/data/
 logs/
-/app/
+/app/*
+!/app/gogs/
+/app/gogs/*
+!/app/gogs/compose.yaml
 /php/resources/**/*.part
 /php/resources/**/debs/partial/
 /php/resources/**/debs/lock
 
-/html/*
-!/html/demo1.com/
-!/html/demo2.com/
+/www/*
+!/www/demo1.com/
+!/www/demo2.com/
 
 /nginx/conf.d/*
 !/nginx/conf.d/demo1.com.conf
 !/nginx/conf.d/demo2.com.conf
+
+/backups/
+/nginx/certs/

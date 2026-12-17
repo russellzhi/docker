@@ -9,7 +9,7 @@ services:
     volumes:
       - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
       - ./nginx/conf.d:/etc/nginx/conf.d:ro
-      - ./html:/var/www/html:ro
+      - ./www:/var/www/html:ro
       - ./logs/nginx:/var/log/nginx
     depends_on:
       php74:
@@ -37,7 +37,10 @@ services:
       retries: 12
       start_period: 5s
     working_dir: /var/www/html
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
     environment:
+      XDEBUG_MODE: ${XDEBUG_MODE:-off}
       DEMO_DB_HOST: mysql
       DEMO_DB_NAME: demo
       DEMO_DB_USER: demo
@@ -46,7 +49,7 @@ services:
       DEMO_REDIS_PORT: 6379
       DEMO_REDIS_PASSWORD: ${REDIS_PASSWORD:-redis_local_password}
     volumes:
-      - ./html:/var/www/html
+      - ./www:/var/www/html
       - ./php/common.ini:/usr/local/etc/php/conf.d/zz-app.ini:ro
       - ./php/browscap.ini:/usr/local/etc/php/browscap.ini:ro
       - ./php/fpm-logging.conf:/usr/local/etc/php-fpm.d/zzz-logging.conf:ro
@@ -71,7 +74,10 @@ services:
       retries: 12
       start_period: 5s
     working_dir: /var/www/html
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
     environment:
+      XDEBUG_MODE: ${XDEBUG_MODE:-off}
       DEMO_DB_HOST: mysql
       DEMO_DB_NAME: demo
       DEMO_DB_USER: demo
@@ -80,7 +86,7 @@ services:
       DEMO_REDIS_PORT: 6379
       DEMO_REDIS_PASSWORD: ${REDIS_PASSWORD:-redis_local_password}
     volumes:
-      - ./html:/var/www/html
+      - ./www:/var/www/html
       - ./php/common.ini:/usr/local/etc/php/conf.d/zz-app.ini:ro
       - ./php/browscap.ini:/usr/local/etc/php/browscap.ini:ro
       - ./php/fpm-logging.conf:/usr/local/etc/php-fpm.d/zzz-logging.conf:ro
@@ -132,5 +138,53 @@ services:
       timeout: 5s
       retries: 30
       start_period: 30s
+    restart: unless-stopped
+    logging: *logging
+
+  maintenance:
+    image: mysql:9.7.4.1
+    entrypoint: ["bash", "/maintenance.sh"]
+    tmpfs: [/var/lib/mysql]
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-root_local_password}
+      BACKUP_KEEP: ${BACKUP_KEEP:-7}
+      LOG_MAX_MB: ${LOG_MAX_MB:-20}
+      LOG_KEEP: ${LOG_KEEP:-5}
+    volumes:
+      - ./scripts/maintenance.sh:/maintenance.sh:ro
+      - ./backups/mysql:/backups
+      - ./logs:/logs
+    depends_on:
+      mysql:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "test -f /tmp/maintenance-ok && test -n \"$$(find /tmp -maxdepth 1 -name maintenance-ok -mmin -20)\""]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+      start_period: 5m
+    restart: unless-stopped
+    logging: *logging
+
+  https:
+    profiles: [https]
+    image: nginx:1.31.11
+    ports:
+      - "127.0.0.1:8441:8441"
+      - "127.0.0.1:8442:8442"
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./nginx/conf.d/demo1.com.conf:/sites/demo1.conf:ro
+      - ./nginx/conf.d/demo2.com.conf:/sites/demo2.conf:ro
+      - ./nginx/certs:/certs:ro
+      - ./nginx/https.sh:/https.sh:ro
+      - ./www:/var/www/html:ro
+      - ./logs/nginx:/var/log/nginx
+    entrypoint: ["sh", "/https.sh"]
+    depends_on:
+      php74:
+        condition: service_healthy
+      php86:
+        condition: service_healthy
     restart: unless-stopped
     logging: *logging

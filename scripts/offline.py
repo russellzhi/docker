@@ -98,7 +98,17 @@ def ensure_base(record):
         raise RuntimeError('Existing PHP base differs from resource lock; refusing to replace it')
 
 
+def verify_tools():
+    directory = ROOT / 'php' / 'tools'
+    for line in (directory / 'SHA256SUMS').read_text().splitlines():
+        expected, filename = line.split()
+        if metadata(directory / filename)['sha256'] != expected:
+            raise RuntimeError('Invalid development tool: ' + filename)
+    print('Composer and Xdebug checksums OK')
+
+
 def prepare():
+    verify_tools()
     lock = json.loads(LOCK.read_text()) if LOCK.exists() else {'schema': 1, 'runtimes': {}}
     for name, spec in RUNTIMES.items():
         if name in lock['runtimes']:
@@ -162,6 +172,7 @@ php -v > /out/php-version.txt
 
 
 def verify():
+    verify_tools()
     lock = read_lock()
     for name in RUNTIMES:
         if name not in lock['runtimes']:
@@ -171,7 +182,7 @@ def verify():
 
 def build():
     verify()
-    # Separate verification tags preserve current running images and backups.
+    # Separate verification tags preserve current running images.
     for name in RUNTIMES:
         run(['docker', 'build', '--pull=false', '--no-cache', '--network=none',
              '--progress=plain', '-f', 'php/' + name + '/Dockerfile',
